@@ -127,6 +127,11 @@ python -m src.analysis.lead_lag
 jupyter lab notebooks/
 ```
 
+The event-study command reads `data/clean/price_snapshots.parquet` and
+`data/clean/events.parquet`, then writes `data/clean/event_windows.parquet`
+with price offsets, pre/post volume and spread summaries, price changes, and
+post-event drift.
+
 The notebooks should remain presentation layers over code in `src/analysis/`.
 
 ## Testing
