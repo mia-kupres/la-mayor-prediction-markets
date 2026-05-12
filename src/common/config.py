@@ -30,6 +30,7 @@ class KalshiMarketConfig(StrictBaseModel):
     candidate: str
     ticker: str | None = None
     market_id: str | None = None
+    series_ticker: str | None = None
     event_ticker: str | None = None
     market_title: str | None = None
     market_status: str | None = None
@@ -105,6 +106,7 @@ class RuntimeSettings(BaseModel):
     kalshi_api_base_url: str = "https://external-api.kalshi.com/trade-api/v2"
     polymarket_gamma_api_base_url: str = "https://gamma-api.polymarket.com"
     polymarket_clob_api_base_url: str = "https://clob.polymarket.com"
+    polymarket_data_api_base_url: str = "https://data-api.polymarket.com"
     request_timeout_seconds: float = 30.0
 
     @field_validator("request_timeout_seconds")
@@ -183,6 +185,10 @@ def load_runtime_settings(
         polymarket_clob_api_base_url=os.getenv(
             "POLYMARKET_CLOB_API_BASE_URL",
             RuntimeSettings.model_fields["polymarket_clob_api_base_url"].default,
+        ),
+        polymarket_data_api_base_url=os.getenv(
+            "POLYMARKET_DATA_API_BASE_URL",
+            RuntimeSettings.model_fields["polymarket_data_api_base_url"].default,
         ),
         request_timeout_seconds=float(os.getenv("REQUEST_TIMEOUT_SECONDS", "30")),
     )

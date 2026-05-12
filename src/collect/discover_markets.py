@@ -206,7 +206,7 @@ def discover_polymarket_markets(
     base_url = settings.polymarket_gamma_api_base_url.rstrip("/")
 
     if event_slug:
-        response = client.get(f"{base_url}/events", params={"slug": event_slug})
+        response = client.get(f"{base_url}/events/slug/{event_slug}")
         response.raise_for_status()
         payload = response.json()
         events = payload if isinstance(payload, list) else [payload]

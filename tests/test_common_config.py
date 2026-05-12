@@ -78,6 +78,7 @@ def test_load_runtime_settings_from_env_file(tmp_path: Path, monkeypatch: pytest
         "KALSHI_API_BASE_URL",
         "POLYMARKET_GAMMA_API_BASE_URL",
         "POLYMARKET_CLOB_API_BASE_URL",
+        "POLYMARKET_DATA_API_BASE_URL",
         "REQUEST_TIMEOUT_SECONDS",
     ):
         monkeypatch.delenv(name, raising=False)
@@ -88,6 +89,7 @@ def test_load_runtime_settings_from_env_file(tmp_path: Path, monkeypatch: pytest
             [
                 "KALSHI_API_KEY_ID=test-key",
                 "KALSHI_PRIVATE_KEY_PATH=/tmp/kalshi.pem",
+                "POLYMARKET_DATA_API_BASE_URL=https://data.test",
                 "REQUEST_TIMEOUT_SECONDS=12.5",
             ]
         ),
@@ -98,6 +100,7 @@ def test_load_runtime_settings_from_env_file(tmp_path: Path, monkeypatch: pytest
 
     assert settings.kalshi_api_key_id == "test-key"
     assert settings.kalshi_private_key_path == Path("/tmp/kalshi.pem")
+    assert settings.polymarket_data_api_base_url == "https://data.test"
     assert settings.request_timeout_seconds == 12.5
 
 

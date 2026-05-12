@@ -87,35 +87,32 @@ def test_discover_kalshi_markets_filters_and_paginates() -> None:
 
 def test_discover_polymarket_markets_from_event_slug() -> None:
     def handler(request: httpx.Request) -> httpx.Response:
-        assert request.url.path == "/events"
-        assert request.url.params["slug"] == "la-mayor-2026"
+        assert request.url.path == "/events/slug/la-mayor-2026"
         return httpx.Response(
             200,
-            json=[
-                {
-                    "id": "event-1",
-                    "slug": "la-mayor-2026",
-                    "title": "LA mayoral election",
-                    "markets": [
-                        {
-                            "id": "market-1",
-                            "slug": "karen-bass-la-mayor",
-                            "question": "Will Karen Bass win the LA mayoral election?",
-                            "conditionId": "condition-1",
-                            "outcomes": json.dumps(["Yes", "No"]),
-                            "clobTokenIds": json.dumps(["yes-token", "no-token"]),
-                        },
-                        {
-                            "id": "market-2",
-                            "slug": "la-mayor-winner",
-                            "question": "Who will win the LA mayoral election?",
-                            "conditionId": "condition-2",
-                            "outcomes": json.dumps(["Karen Bass", "Nithya Raman"]),
-                            "clobTokenIds": json.dumps(["bass-token", "raman-token"]),
-                        },
-                    ],
-                }
-            ],
+            json={
+                "id": "event-1",
+                "slug": "la-mayor-2026",
+                "title": "LA mayoral election",
+                "markets": [
+                    {
+                        "id": "market-1",
+                        "slug": "karen-bass-la-mayor",
+                        "question": "Will Karen Bass win the LA mayoral election?",
+                        "conditionId": "condition-1",
+                        "outcomes": json.dumps(["Yes", "No"]),
+                        "clobTokenIds": json.dumps(["yes-token", "no-token"]),
+                    },
+                    {
+                        "id": "market-2",
+                        "slug": "la-mayor-winner",
+                        "question": "Who will win the LA mayoral election?",
+                        "conditionId": "condition-2",
+                        "outcomes": json.dumps(["Karen Bass", "Nithya Raman"]),
+                        "clobTokenIds": json.dumps(["bass-token", "raman-token"]),
+                    },
+                ],
+            },
         )
 
     settings = RuntimeSettings(polymarket_gamma_api_base_url="https://gamma.test")

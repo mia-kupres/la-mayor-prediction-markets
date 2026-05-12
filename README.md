@@ -84,8 +84,21 @@ python -m src.collect.kalshi --start YYYY-MM-DD --end YYYY-MM-DD
 python -m src.collect.polymarket --start YYYY-MM-DD --end YYYY-MM-DD
 ```
 
-Collection modules are still scaffolds. API collection logic will be implemented
-in the collection phase.
+These commands append API response wrapper records to dated JSONL.GZ archives
+under `data/raw/kalshi/` and `data/raw/polymarket/`. Date-only `--start` and
+`--end` values are interpreted as UTC day boundaries, with `--end` covering the
+full end date.
+
+Useful collection flags:
+
+```bash
+python -m src.collect.kalshi --help
+python -m src.collect.polymarket --help
+```
+
+Kalshi collection supports market metadata, batch candlesticks, trades, and
+order books. Polymarket collection supports Gamma market metadata, CLOB price
+history, public Data API trades, and CLOB order books.
 
 ## Data Transformation
 
