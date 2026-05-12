@@ -231,4 +231,5 @@ polymarket:
     reviewed: false
 events:
   source_file: data/clean/events.parquet
+  source_yaml: config/events.yaml
   items: []

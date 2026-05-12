@@ -107,10 +107,15 @@ Normalize raw archives into shared clean Parquet schemas:
 ```bash
 python -m src.transform.normalize_kalshi
 python -m src.transform.normalize_polymarket
+python -m src.transform.normalize_events
 ```
 
 When no raw archives exist yet, these commands exit cleanly with an explanatory
 message.
+
+Campaign event metadata is maintained in `config/events.yaml` and written to
+`data/clean/events.parquet`. Keep each event's `event_time_local` paired with an
+explicit IANA timezone, for example `America/Los_Angeles`.
 
 ## Analysis
 

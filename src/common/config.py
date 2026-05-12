@@ -12,6 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 DEFAULT_CONFIG_PATH = Path("config/markets.yaml")
 DEFAULT_EVENTS_PATH = Path("data/clean/events.parquet")
+DEFAULT_EVENTS_SOURCE_PATH = Path("config/events.yaml")
 
 
 class StrictBaseModel(BaseModel):
@@ -88,6 +89,7 @@ class EventMetadataConfig(StrictBaseModel):
 
 class EventsConfig(StrictBaseModel):
     source_file: Path = DEFAULT_EVENTS_PATH
+    source_yaml: Path | None = DEFAULT_EVENTS_SOURCE_PATH
     items: list[EventMetadataConfig] = Field(default_factory=list)
 
 
