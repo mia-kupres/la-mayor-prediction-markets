@@ -1,10 +1,113 @@
+# LA Mayoral Prediction Markets
 
-# Read Me
+This repository is a Python research project for studying prediction-market
+efficiency and price discovery in the Los Angeles mayoral race using Kalshi and
+Polymarket data.
+
+## Research Question
+
+Do prediction markets incorporate new public information efficiently, and does
+one platform lead the other in price discovery?
+
+The project is organized around a reproducible workflow:
+
+```text
+Official APIs -> raw archives -> normalized Parquet tables -> DuckDB queries -> notebooks
+```
+
+## Data Sources
+
+- Kalshi official API for market metadata, candlesticks, trades, and order books.
+- Polymarket official/public APIs for event metadata, markets, token IDs, price
+  history, trades, and order books.
+
+Raw data belongs in `data/raw/` and should not be manually edited. Clean
+analysis-ready Parquet outputs belong in `data/clean/` and should be regenerated
+through code.
+
+## Project Structure
+
+```text
+src/collect/      API collection modules
+src/transform/    raw-to-clean normalization modules
+src/analysis/     event-study and lead-lag utilities
+config/           market and project configuration
+data/raw/         append-only API archives
+data/clean/       generated Parquet tables
+notebooks/        exploratory and presentation notebooks
+codex_docs/       implementation notes and project briefs
+```
+
+## Setup
+
+Use Python 3.13:
 
 ```bash
-
 python3.13 -m venv .venv
 source .venv/bin/activate
+python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-
 ```
+
+For local credentials or endpoint overrides:
+
+```bash
+cp .env.example .env
+```
+
+Do not commit `.env`.
+
+## Data Collection
+
+Run collection modules from the repository root so relative paths resolve
+consistently:
+
+```bash
+python -m src.collect.kalshi --start YYYY-MM-DD --end YYYY-MM-DD
+python -m src.collect.polymarket --start YYYY-MM-DD --end YYYY-MM-DD
+```
+
+Phase 1 includes command scaffolds. API collection logic will be implemented in
+the collection phase.
+
+## Data Transformation
+
+Normalize raw archives into shared clean Parquet schemas:
+
+```bash
+python -m src.transform.normalize_kalshi
+python -m src.transform.normalize_polymarket
+```
+
+When no raw archives exist yet, these commands exit cleanly with an explanatory
+message.
+
+## Analysis
+
+After clean data exists, run reusable analysis modules and notebooks:
+
+```bash
+python -m src.analysis.event_study
+python -m src.analysis.lead_lag
+jupyter lab notebooks/
+```
+
+The notebooks should remain presentation layers over code in `src/analysis/`.
+
+## Testing
+
+```bash
+python -m pytest
+```
+
+No substantive tests are configured yet. Future phases should add focused tests
+for schema normalization, timestamp handling, event-window boundaries, and
+platform mapping logic.
+
+## Limitations
+
+- The current repository is in Phase 1 scaffolding.
+- API collection, normalization, and empirical analysis logic still need to be
+  implemented in later phases.
+- Market identifiers in `config/markets.yaml` must be discovered and reviewed
+  before production collection runs.

@@ -220,3 +220,15 @@ __marimo__/
 .streamlit/secrets.toml
 
 la_mayor_prediction_markets_coding_llm_brief.md
+AGENTS.md
+
+# Project-local secrets and scratch outputs
+.env
+.env.*
+!.env.example
+.venv/
+.ipynb_checkpoints/
+*.duckdb
+*.duckdb.wal
+*.db
+*.db.wal
