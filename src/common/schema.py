@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import pyarrow as pa
 
-
 TIMESTAMP_UTC = pa.timestamp("us", tz="UTC")
 
 

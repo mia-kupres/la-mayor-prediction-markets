@@ -4,10 +4,12 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from pydantic import ValidationError
 import pytest
+from pydantic import ValidationError
 
-from src.common.config import load_project_config, load_runtime_settings
+from src.common.config import (EventMetadataConfig, ProjectConfig,
+                               load_project_config, load_runtime_settings,
+                               write_project_config)
 
 
 def test_load_project_config_from_yaml(tmp_path: Path) -> None:
@@ -26,6 +28,13 @@ polymarket:
       token_id: "123"
 events:
   source_file: data/clean/events.parquet
+  items:
+    - event_id: debate_2026_05_04
+      event_type: debate
+      event_name: LA mayoral debate
+      event_time_local: "2026-05-04T18:00:00"
+      timezone: America/Los_Angeles
+      importance_score: 5
 """,
         encoding="utf-8",
     )
@@ -37,6 +46,8 @@ events:
     assert config.polymarket.event_slug == "los-angeles-mayoral-election"
     assert config.polymarket.markets[0].token_id == "123"
     assert config.events.source_file == Path("data/clean/events.parquet")
+    assert config.events.items[0].event_id == "debate_2026_05_04"
+    assert config.events.items[0].importance_score == 5
 
 
 def test_load_project_config_defaults_for_empty_yaml(tmp_path: Path) -> None:
@@ -48,6 +59,8 @@ def test_load_project_config_defaults_for_empty_yaml(tmp_path: Path) -> None:
     assert config.kalshi.event_ticker is None
     assert config.kalshi.markets == []
     assert config.polymarket.markets == []
+    assert config.candidates == []
+    assert config.events.items == []
 
 
 def test_load_project_config_rejects_unknown_fields(tmp_path: Path) -> None:
@@ -86,3 +99,25 @@ def test_load_runtime_settings_from_env_file(tmp_path: Path, monkeypatch: pytest
     assert settings.kalshi_api_key_id == "test-key"
     assert settings.kalshi_private_key_path == Path("/tmp/kalshi.pem")
     assert settings.request_timeout_seconds == 12.5
+
+
+def test_write_project_config_round_trip(tmp_path: Path) -> None:
+    config_path = tmp_path / "markets.yaml"
+    config = ProjectConfig(
+        events={
+            "items": [
+                EventMetadataConfig(
+                    event_id="poll_2026_05_01",
+                    event_type="poll_release",
+                    event_name="Poll released",
+                    event_time_local="2026-05-01T09:00:00",
+                    importance_score=4,
+                )
+            ]
+        }
+    )
+
+    write_project_config(config, config_path)
+    loaded = load_project_config(config_path)
+
+    assert loaded.events.items[0].event_id == "poll_2026_05_01"

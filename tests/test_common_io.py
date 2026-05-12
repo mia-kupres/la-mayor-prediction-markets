@@ -8,12 +8,8 @@ import pandas as pd
 import pyarrow.parquet as pq
 import pytest
 
-from src.common.io import (
-    iter_jsonl_paths,
-    read_jsonl_records,
-    write_jsonl_records,
-    write_parquet_atomic,
-)
+from src.common.io import (iter_jsonl_paths, read_jsonl_records,
+                           write_jsonl_records, write_parquet_atomic)
 from src.common.schema import PRICE_SNAPSHOTS_SCHEMA
 from src.common.time import to_utc
 

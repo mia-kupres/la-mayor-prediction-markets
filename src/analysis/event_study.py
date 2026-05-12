@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-from pathlib import Path
 import sys
-
+from pathlib import Path
 
 PRICE_SNAPSHOTS_PATH = Path("data/clean/price_snapshots.parquet")
 EVENTS_PATH = Path("data/clean/events.parquet")

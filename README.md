@@ -59,6 +59,23 @@ Do not commit `.env`.
 
 ## Data Collection
 
+Discover market identifiers first. By default this previews YAML on stdout and
+does not update `config/markets.yaml`:
+
+```bash
+python -m src.collect.discover_markets --query "los angeles mayor"
+```
+
+After reviewing the preview, write discovered identifiers to config:
+
+```bash
+python -m src.collect.discover_markets --query "los angeles mayor" --write
+```
+
+Discovered records are written with `reviewed: false`. Review candidate names,
+tickers, token IDs, and URLs before treating them as canonical inputs for later
+collection and normalization.
+
 Run collection modules from the repository root so relative paths resolve
 consistently:
 
@@ -67,8 +84,8 @@ python -m src.collect.kalshi --start YYYY-MM-DD --end YYYY-MM-DD
 python -m src.collect.polymarket --start YYYY-MM-DD --end YYYY-MM-DD
 ```
 
-Phase 1 includes command scaffolds. API collection logic will be implemented in
-the collection phase.
+Collection modules are still scaffolds. API collection logic will be implemented
+in the collection phase.
 
 ## Data Transformation
 
@@ -106,7 +123,6 @@ platform mapping logic.
 
 ## Limitations
 
-- The current repository is in Phase 1 scaffolding.
 - API collection, normalization, and empirical analysis logic still need to be
   implemented in later phases.
 - Market identifiers in `config/markets.yaml` must be discovered and reviewed
