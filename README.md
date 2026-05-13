@@ -132,6 +132,11 @@ The event-study command reads `data/clean/price_snapshots.parquet` and
 with price offsets, pre/post volume and spread summaries, price changes, and
 post-event drift.
 
+The lead-lag command aligns Kalshi and Polymarket prices by candidate and
+minute, forward-fills within a bounded tolerance, computes cross-platform gaps,
+cross-correlations, and directional lagged regressions, then prints a candidate
+summary identifying Kalshi leads, Polymarket leads, or inconclusive evidence.
+
 The notebooks should remain presentation layers over code in `src/analysis/`.
 
 ## Testing
@@ -140,13 +145,10 @@ The notebooks should remain presentation layers over code in `src/analysis/`.
 python -m pytest
 ```
 
-No substantive tests are configured yet. Future phases should add focused tests
-for schema normalization, timestamp handling, event-window boundaries, and
-platform mapping logic.
-
 ## Limitations
 
-- API collection, normalization, and empirical analysis logic still need to be
-  implemented in later phases.
+- Clean analysis outputs depend on reviewed market identifiers and collected raw
+  archives; placeholder Parquet files may remain empty until collection and
+  normalization run against real market data.
 - Market identifiers in `config/markets.yaml` must be discovered and reviewed
   before production collection runs.
