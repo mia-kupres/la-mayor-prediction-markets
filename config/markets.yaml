@@ -5,12 +5,6 @@ candidates:
   aliases: []
 - name: Austin Beutner
   aliases: []
-- name: Candidate H
-  aliases: []
-- name: Candidate I
-  aliases: []
-- name: Candidate J
-  aliases: []
 - name: Gina Viola
   aliases: []
 - name: Karen Bass
@@ -26,8 +20,6 @@ candidates:
 - name: Rick Caruso
   aliases: []
 - name: Spencer Pratt
-  aliases: []
-- name: another candidate
   aliases: []
 kalshi:
   markets: []
@@ -46,7 +38,7 @@ polymarket:
     market_url: https://polymarket.com/event/los-angeles-mayoral-election-117
     discovered_at_utc: '2026-05-12T13:06:19.797473Z'
     discovery_query: los angeles mayor
-    reviewed: false
+    reviewed: true
   - candidate: Asaad Alnajjar
     token_id: '55861989293273634305933285277194970868489003970433685245918073612417179335770'
     market_id: '629032'
@@ -59,7 +51,7 @@ polymarket:
     market_url: https://polymarket.com/event/los-angeles-mayoral-election-117
     discovered_at_utc: '2026-05-12T13:06:19.797473Z'
     discovery_query: los angeles mayor
-    reviewed: false
+    reviewed: true
   - candidate: Austin Beutner
     token_id: '20265202524322152950154615485942272578372344571830886076827133931891429586161'
     market_id: '629036'
@@ -72,46 +64,7 @@ polymarket:
     market_url: https://polymarket.com/event/los-angeles-mayoral-election-117
     discovered_at_utc: '2026-05-12T13:06:19.797473Z'
     discovery_query: los angeles mayor
-    reviewed: false
-  - candidate: Candidate H
-    token_id: '9691186721676351619458750872149903700994927917891208205624791773982533102857'
-    market_id: '629042'
-    condition_id: '0x73aa6daab58b0bfdac636565b64859945c7f329b9fedd7f38d312937d801ab84'
-    event_id: '57111'
-    event_slug: los-angeles-mayoral-election-117
-    market_slug: will-candidate-h-win-the-2026-los-angeles-mayoral-election
-    question: Will Candidate H win the 2026 Los Angeles mayoral election?
-    outcome_name: 'Yes'
-    market_url: https://polymarket.com/event/los-angeles-mayoral-election-117
-    discovered_at_utc: '2026-05-12T13:06:19.797473Z'
-    discovery_query: los angeles mayor
-    reviewed: false
-  - candidate: Candidate I
-    token_id: '97358947453779688344143337114894008000505053791863687279492886106410593261059'
-    market_id: '629043'
-    condition_id: '0xc991be67b83ddd6302e78582181c4239e0bd702e4528c483a131e1765cd79b6c'
-    event_id: '57111'
-    event_slug: los-angeles-mayoral-election-117
-    market_slug: will-candidate-i-win-the-2026-los-angeles-mayoral-election
-    question: Will Candidate I win the 2026 Los Angeles mayoral election?
-    outcome_name: 'Yes'
-    market_url: https://polymarket.com/event/los-angeles-mayoral-election-117
-    discovered_at_utc: '2026-05-12T13:06:19.797473Z'
-    discovery_query: los angeles mayor
-    reviewed: false
-  - candidate: Candidate J
-    token_id: '90456158885514728456521991884539208369484437106533254906782324588425014367699'
-    market_id: '629044'
-    condition_id: '0x55059726f45a8ff746171b2af923fa367dacf73bd974da0b01687b5f6ea40bbd'
-    event_id: '57111'
-    event_slug: los-angeles-mayoral-election-117
-    market_slug: will-candidate-j-win-the-2026-los-angeles-mayoral-election
-    question: Will Candidate J win the 2026 Los Angeles mayoral election?
-    outcome_name: 'Yes'
-    market_url: https://polymarket.com/event/los-angeles-mayoral-election-117
-    discovered_at_utc: '2026-05-12T13:06:19.797473Z'
-    discovery_query: los angeles mayor
-    reviewed: false
+    reviewed: true
   - candidate: Gina Viola
     token_id: '56428739035343531715615783525934407053747955921471985710168312769988986402660'
     market_id: '629033'
@@ -124,7 +77,7 @@ polymarket:
     market_url: https://polymarket.com/event/los-angeles-mayoral-election-117
     discovered_at_utc: '2026-05-12T13:06:19.797473Z'
     discovery_query: los angeles mayor
-    reviewed: false
+    reviewed: true
   - candidate: Karen Bass
     token_id: '21099887182068653164347641846316470453763034851874063977340528628016776716246'
     market_id: '629030'
@@ -137,7 +90,7 @@ polymarket:
     market_url: https://polymarket.com/event/los-angeles-mayoral-election-117
     discovered_at_utc: '2026-05-12T13:06:19.797473Z'
     discovery_query: los angeles mayor
-    reviewed: false
+    reviewed: true
   - candidate: Lindsey Horvath
     token_id: '51671873140458318041629054199855382373589547530277850035119001952496878443149'
     market_id: '629037'
@@ -150,7 +103,7 @@ polymarket:
     market_url: https://polymarket.com/event/los-angeles-mayoral-election-117
     discovered_at_utc: '2026-05-12T13:06:19.797473Z'
     discovery_query: los angeles mayor
-    reviewed: false
+    reviewed: true
   - candidate: Monica Rodriguez
     token_id: '112967414471836059389647660088375334424119768099858863582757435031242039720759'
     market_id: '629038'
@@ -163,7 +116,7 @@ polymarket:
     market_url: https://polymarket.com/event/los-angeles-mayoral-election-117
     discovered_at_utc: '2026-05-12T13:06:19.797473Z'
     discovery_query: los angeles mayor
-    reviewed: false
+    reviewed: true
   - candidate: Nithya Raman
     token_id: '50292933818751585369672690878774599873941191925538325333138798248932182222864'
     market_id: '629040'
@@ -176,7 +129,7 @@ polymarket:
     market_url: https://polymarket.com/event/los-angeles-mayoral-election-117
     discovered_at_utc: '2026-05-12T13:06:19.797473Z'
     discovery_query: los angeles mayor
-    reviewed: false
+    reviewed: true
   - candidate: Rae Huang
     token_id: '48021813679951362182732303198058439398828250798141877168974790964573303785542'
     market_id: '629039'
@@ -189,7 +142,7 @@ polymarket:
     market_url: https://polymarket.com/event/los-angeles-mayoral-election-117
     discovered_at_utc: '2026-05-12T13:06:19.797473Z'
     discovery_query: los angeles mayor
-    reviewed: false
+    reviewed: true
   - candidate: Rick Caruso
     token_id: '42315045446458537749809488392572269422091075479929512352637213846051200760660'
     market_id: '629031'
@@ -202,7 +155,7 @@ polymarket:
     market_url: https://polymarket.com/event/los-angeles-mayoral-election-117
     discovered_at_utc: '2026-05-12T13:06:19.797473Z'
     discovery_query: los angeles mayor
-    reviewed: false
+    reviewed: true
   - candidate: Spencer Pratt
     token_id: '84204843763363692452087731991840646974465033840290811886282964917432364505726'
     market_id: '629035'
@@ -215,20 +168,7 @@ polymarket:
     market_url: https://polymarket.com/event/los-angeles-mayoral-election-117
     discovered_at_utc: '2026-05-12T13:06:19.797473Z'
     discovery_query: los angeles mayor
-    reviewed: false
-  - candidate: another candidate
-    token_id: '46840050885436233690409016499634639658928105172581611341311246263028932039619'
-    market_id: '629034'
-    condition_id: '0x887dc9e7ff30f7a3ef6e7f605eff9ab34adbb0374f68f8c2a6a185f38d67f76f'
-    event_id: '57111'
-    event_slug: los-angeles-mayoral-election-117
-    market_slug: will-another-candidate-win-the-2026-los-angeles-mayoral-election-145-544-791
-    question: Will another candidate win the 2026 Los Angeles mayoral election?
-    outcome_name: 'Yes'
-    market_url: https://polymarket.com/event/los-angeles-mayoral-election-117
-    discovered_at_utc: '2026-05-12T13:06:19.797473Z'
-    discovery_query: los angeles mayor
-    reviewed: false
+    reviewed: true
 events:
   source_file: data/clean/events.parquet
   source_yaml: config/events.yaml
