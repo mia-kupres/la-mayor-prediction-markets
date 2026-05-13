@@ -4,6 +4,8 @@ This runbook documents the operational workflow for moving from reviewed market
 configuration to raw archives, reproducible clean outputs, and validated
 notebooks.
 
+For the active remaining project checklist, see `codex_docs/NEXT_STEPS.md`.
+
 ## Prerequisites
 
 Create the local Python environment and install dependencies:
