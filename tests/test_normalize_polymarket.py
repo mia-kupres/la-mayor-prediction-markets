@@ -39,6 +39,15 @@ def test_normalize_polymarket_writes_clean_parquet_tables(tmp_path: Path) -> Non
                             "endDate": "2026-06-01T00:00:00Z",
                             "outcomes": json.dumps(["Yes", "No"]),
                             "clobTokenIds": json.dumps(["token-1", "token-no"]),
+                        },
+                        {
+                            "id": "market-2",
+                            "conditionId": "condition-2",
+                            "question": "Will Candidate H win?",
+                            "active": True,
+                            "closed": False,
+                            "outcomes": json.dumps(["Yes", "No"]),
+                            "clobTokenIds": json.dumps(["token-2", "token-no-2"]),
                         }
                     ],
                 },
@@ -56,7 +65,10 @@ def test_normalize_polymarket_writes_clean_parquet_tables(tmp_path: Path) -> Non
                 "response": {
                     "token-1": [
                         {"t": 1777593600, "p": 0.51, "volume": 12},
-                    ]
+                    ],
+                    "token-2": [
+                        {"t": 1777593600, "p": 0.01, "volume": 1},
+                    ],
                 },
             }
         ],
@@ -74,6 +86,11 @@ def test_normalize_polymarket_writes_clean_parquet_tables(tmp_path: Path) -> Non
                         "market": "token-1",
                         "bids": [{"price": "0.50", "size": "100"}],
                         "asks": [{"price": "0.52", "size": "90"}],
+                    },
+                    {
+                        "market": "token-2",
+                        "bids": [{"price": "0.01", "size": "100"}],
+                        "asks": [{"price": "0.02", "size": "90"}],
                     }
                 ],
             }
@@ -94,6 +111,14 @@ def test_normalize_polymarket_writes_clean_parquet_tables(tmp_path: Path) -> Non
                         "timestamp": 1777593660,
                         "price": 0.51,
                         "size": 20,
+                        "side": "BUY",
+                    },
+                    {
+                        "id": "poly-trade-2",
+                        "asset": "token-2",
+                        "timestamp": 1777593660,
+                        "price": 0.01,
+                        "size": 5,
                         "side": "BUY",
                     }
                 ],
@@ -123,6 +148,8 @@ def test_normalize_polymarket_writes_clean_parquet_tables(tmp_path: Path) -> Non
     assert len(frames["contracts"]) == 1
     assert len(frames["price_snapshots"]) == 2
     assert len(frames["trades"]) == 1
+    assert set(frames["markets"]["market_id"]) == {"market-1"}
+    assert set(frames["contracts"]["contract_id"]) == {"token-1"}
     orderbook = frames["price_snapshots"][
         frames["price_snapshots"]["source_endpoint"] == "orderbooks"
     ].iloc[0]

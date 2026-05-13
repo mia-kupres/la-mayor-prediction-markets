@@ -3,6 +3,8 @@ PYTHON_VERSION ?= python3.13
 START ?=
 END ?=
 QUERY ?= los angeles mayor
+POLYMARKET_INTERVAL ?= 1m
+POLYMARKET_FIDELITY ?= 10
 
 .PHONY: help setup doctor discover-preview discover-write collect normalize analyze reproduce test notebooks
 
@@ -38,7 +40,7 @@ collect:
 		echo "Usage: make collect START=YYYY-MM-DD END=YYYY-MM-DD"; \
 		exit 2; \
 	fi
-	$(PYTHON) -m src.pipeline collect --start "$(START)" --end "$(END)"
+	$(PYTHON) -m src.pipeline collect --start "$(START)" --end "$(END)" --polymarket-interval "$(POLYMARKET_INTERVAL)" --polymarket-fidelity "$(POLYMARKET_FIDELITY)"
 
 normalize:
 	$(PYTHON) -m src.pipeline normalize

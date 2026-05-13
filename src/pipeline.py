@@ -77,6 +77,17 @@ def build_parser() -> argparse.ArgumentParser:
         choices=("all", "configured", "kalshi", "polymarket"),
         default="configured",
     )
+    collect.add_argument(
+        "--polymarket-interval",
+        default="1m",
+        help="Polymarket CLOB price-history interval.",
+    )
+    collect.add_argument(
+        "--polymarket-fidelity",
+        type=int,
+        default=10,
+        help="Polymarket CLOB price-history fidelity in minutes.",
+    )
 
     normalize = subparsers.add_parser(
         "normalize",
@@ -246,24 +257,34 @@ def collect_commands(
     *,
     start: str,
     end: str,
+    polymarket_interval: str = "1m",
+    polymarket_fidelity: int = 10,
 ) -> list[Command]:
     commands: list[Command] = []
     for platform in platforms:
-        commands.append(
-            [
-                sys.executable,
-                "-m",
-                f"src.collect.{platform}",
-                "--start",
-                start,
-                "--end",
-                end,
-                "--config-path",
-                str(paths.config_path),
-                "--raw-dir",
-                str(paths.raw_dir(platform)),
-            ]
-        )
+        command = [
+            sys.executable,
+            "-m",
+            f"src.collect.{platform}",
+            "--start",
+            start,
+            "--end",
+            end,
+            "--config-path",
+            str(paths.config_path),
+            "--raw-dir",
+            str(paths.raw_dir(platform)),
+        ]
+        if platform == "polymarket":
+            command.extend(
+                [
+                    "--interval",
+                    polymarket_interval,
+                    "--fidelity",
+                    str(polymarket_fidelity),
+                ]
+            )
+        commands.append(command)
     return commands
 
 
@@ -338,11 +359,23 @@ def run_collect(
     start: str,
     end: str,
     platform_selection: str,
+    polymarket_interval: str = "1m",
+    polymarket_fidelity: int = 10,
     runner: Runner | None = None,
 ) -> None:
     config = load_config_or_raise(paths.config_path)
     platforms = selected_platforms(config, platform_selection)
-    run_commands(collect_commands(paths, platforms, start=start, end=end), runner)
+    run_commands(
+        collect_commands(
+            paths,
+            platforms,
+            start=start,
+            end=end,
+            polymarket_interval=polymarket_interval,
+            polymarket_fidelity=polymarket_fidelity,
+        ),
+        runner,
+    )
 
 
 def run_normalize(
@@ -420,6 +453,8 @@ def main(argv: list[str] | None = None) -> int:
                 start=args.start,
                 end=args.end,
                 platform_selection=args.platform,
+                polymarket_interval=args.polymarket_interval,
+                polymarket_fidelity=args.polymarket_fidelity,
             )
         elif args.command == "normalize":
             run_normalize(

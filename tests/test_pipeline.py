@@ -71,6 +71,8 @@ def test_collect_uses_configured_platforms(tmp_path: Path) -> None:
     assert commands[0][commands[0].index("-m") + 1] == "src.collect.polymarket"
     assert commands[0][commands[0].index("--start") + 1] == "2026-05-01"
     assert commands[0][commands[0].index("--end") + 1] == "2026-05-02"
+    assert commands[0][commands[0].index("--interval") + 1] == "1m"
+    assert commands[0][commands[0].index("--fidelity") + 1] == "10"
 
 
 def test_inspect_project_reports_unreviewed_and_raw_status(tmp_path: Path) -> None:

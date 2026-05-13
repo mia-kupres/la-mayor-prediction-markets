@@ -128,6 +128,8 @@ def _market_rows_from_event(
             continue
         market_id = _market_id(market)
         configured = _configured_for_market(market, context)
+        if _filter_to_configured_markets(context) and configured is None:
+            continue
         question = first_present(market, "question", "title") or (
             configured.question if configured else None
         )
@@ -173,6 +175,8 @@ def _contract_rows_from_event(
         for outcome, token_id in zip(outcomes, token_ids, strict=False):
             token_text = str(token_id)
             configured = context["token"].get(token_text)
+            if _filter_to_configured_markets(context) and configured is None:
+                continue
             candidate = configured.candidate if configured else str(outcome)
             if _is_binary_yes_no(outcomes) and str(outcome).lower() != "yes":
                 continue
@@ -215,6 +219,8 @@ def _price_history_rows(
     rows: list[dict[str, Any]] = []
     for token_id, points in _iter_price_history(raw_record.get("response")):
         configured = context["token"].get(token_id)
+        if _filter_to_configured_markets(context) and configured is None:
+            continue
         for point in points:
             if not isinstance(point, dict):
                 continue
@@ -259,6 +265,8 @@ def _orderbook_rows(
         if not token_id:
             continue
         configured = context["token"].get(token_id)
+        if _filter_to_configured_markets(context) and configured is None:
+            continue
         best_bid = _best_level_price(book, "bids", maximum=True)
         best_ask = _best_level_price(book, "asks", maximum=False)
         rows.append(
@@ -303,6 +311,8 @@ def _trade_rows(
             context["token"].get(token_id or "")
             or context["condition"].get(condition_id or "")
         )
+        if _filter_to_configured_markets(context) and configured is None:
+            continue
         timestamp = parse_optional_utc(
             first_present(trade, "timestamp", "time", "createdAt", "created_at")
         )
@@ -380,7 +390,23 @@ def _configured_for_market(
 ) -> PolymarketMarketConfig | None:
     market_id = _market_id(market)
     condition_id = _string_or_none(first_present(market, "conditionId", "condition_id"))
-    return context["market"].get(market_id or "") or context["condition"].get(condition_id or "")
+    configured = context["market"].get(market_id or "") or context["condition"].get(
+        condition_id or ""
+    )
+    if configured:
+        return configured
+    token_ids = _parse_json_list(first_present(market, "clobTokenIds", "clob_token_ids"))
+    for token_id in token_ids:
+        configured = context["token"].get(str(token_id))
+        if configured:
+            return configured
+    return None
+
+
+def _filter_to_configured_markets(
+    context: dict[str, dict[str, PolymarketMarketConfig]],
+) -> bool:
+    return bool(context["token"] or context["market"] or context["condition"])
 
 
 def _market_id(market: dict[str, Any]) -> str | None:

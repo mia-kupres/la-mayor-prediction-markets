@@ -96,3 +96,49 @@ def test_collect_polymarket_data_no_configured_markets(tmp_path: Path) -> None:
 
     assert summary.records_written == {}
     assert not list(tmp_path.glob("*.jsonl.gz"))
+
+
+def test_collect_polymarket_trades_stops_on_terminal_pagination_400(
+    tmp_path: Path,
+) -> None:
+    requested_offsets: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requested_offsets.append(request.url.params["offset"])
+        if request.url.params["offset"] == "0":
+            return httpx.Response(200, json=[{"id": "trade-1"}])
+        return httpx.Response(
+            400,
+            json={"error": "max historical activity offset of 3000 exceeded"},
+        )
+
+    config = ProjectConfig(
+        polymarket={
+            "markets": [
+                {
+                    "candidate": "Karen Bass",
+                    "event_id": "event-1",
+                }
+            ],
+        }
+    )
+    settings = RuntimeSettings(polymarket_data_api_base_url="https://data.test")
+
+    summary = collect_polymarket_data(
+        config=config,
+        settings=settings,
+        start=datetime(2026, 5, 1, tzinfo=UTC),
+        end=datetime(2026, 5, 2, tzinfo=UTC),
+        raw_dir=tmp_path,
+        client=httpx.Client(transport=httpx.MockTransport(handler)),
+        page_limit=1,
+        max_trade_pages=3,
+        include_market_metadata=False,
+        include_price_history=False,
+        include_orderbooks=False,
+        retries=0,
+        backoff_seconds=0,
+    )
+
+    assert requested_offsets == ["0", "1"]
+    assert summary.records_written == {"trades": 1}

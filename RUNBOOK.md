@@ -67,6 +67,16 @@ make collect START=2026-05-01 END=2026-05-07
 python -m src.pipeline collect --start 2026-05-01 --end 2026-05-07
 ```
 
+The Makefile defaults Polymarket price-history collection to `interval=1m` and
+`fidelity=10`, which works for multi-day windows. Override with
+`POLYMARKET_FIDELITY=...` only after confirming the CLOB API accepts the chosen
+range and density.
+
+The public Polymarket Data API can cap historical trade pagination. If it
+returns the offset-cap error after prior pages were archived, the collector logs
+a warning, stops trade pagination, and still archives market metadata, price
+history, the accepted trade pages, and order books.
+
 Raw API wrapper records are appended under:
 
 ```text

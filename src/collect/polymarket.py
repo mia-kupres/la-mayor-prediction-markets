@@ -23,6 +23,7 @@ from src.common.time import format_utc, to_utc, utc_now
 
 DEFAULT_RAW_DIR = Path("data/raw/polymarket")
 DEFAULT_PAGE_LIMIT = 500
+DEFAULT_FIDELITY = 10
 LOGGER = get_logger(__name__)
 
 
@@ -43,7 +44,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--config-path", default=str(DEFAULT_CONFIG_PATH))
     parser.add_argument("--raw-dir", default=str(DEFAULT_RAW_DIR))
     parser.add_argument("--interval", default="1m")
-    parser.add_argument("--fidelity", type=int, default=1)
+    parser.add_argument("--fidelity", type=int, default=DEFAULT_FIDELITY)
     parser.add_argument("--page-limit", type=int, default=DEFAULT_PAGE_LIMIT)
     parser.add_argument("--max-trade-pages", type=int, default=10)
     parser.add_argument("--skip-market-metadata", action="store_true")
@@ -62,7 +63,7 @@ def collect_polymarket_data(
     raw_dir: Path = DEFAULT_RAW_DIR,
     client: httpx.Client | None = None,
     interval: str = "1m",
-    fidelity: int = 1,
+    fidelity: int = DEFAULT_FIDELITY,
     page_limit: int = DEFAULT_PAGE_LIMIT,
     max_trade_pages: int = 10,
     include_market_metadata: bool = True,
@@ -285,18 +286,41 @@ def _collect_polymarket_trades(
             "timestamp range filters; normalize later by trade timestamp."
         )
 
-        response = request_json(
-            client,
-            "GET",
-            f"{base_url}/trades",
-            params=params,
-            retries=retries,
-            backoff_seconds=backoff_seconds,
-        )
+        try:
+            response = request_json(
+                client,
+                "GET",
+                f"{base_url}/trades",
+                params=params,
+                retries=retries,
+                backoff_seconds=backoff_seconds,
+            )
+        except httpx.HTTPStatusError as error:
+            if _is_terminal_trade_pagination_error(error, page):
+                LOGGER.warning(
+                    "Stopping Polymarket trade pagination at offset %s after %s "
+                    "archived page(s): %s",
+                    params["offset"],
+                    page,
+                    error.response.text,
+                )
+                break
+            raise
         _archive_response(sink, "trades", "GET", "/trades", request_metadata, response, counts)
 
         if not isinstance(response.payload, list) or len(response.payload) < page_limit:
             break
+
+
+def _is_terminal_trade_pagination_error(
+    error: httpx.HTTPStatusError,
+    page: int,
+) -> bool:
+    return (
+        error.response.status_code == 400
+        and page > 0
+        and "offset" in error.response.text.lower()
+    )
 
 
 def _collect_polymarket_orderbooks(

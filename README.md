@@ -119,7 +119,7 @@ consistently:
 ```bash
 python -m src.pipeline collect --start YYYY-MM-DD --end YYYY-MM-DD
 python -m src.collect.kalshi --start YYYY-MM-DD --end YYYY-MM-DD
-python -m src.collect.polymarket --start YYYY-MM-DD --end YYYY-MM-DD
+python -m src.collect.polymarket --start YYYY-MM-DD --end YYYY-MM-DD --fidelity 10
 ```
 
 These commands append API response wrapper records to dated JSONL.GZ archives
@@ -136,7 +136,11 @@ python -m src.collect.polymarket --help
 
 Kalshi collection supports market metadata, batch candlesticks, trades, and
 order books. Polymarket collection supports Gamma market metadata, CLOB price
-history, public Data API trades, and CLOB order books.
+history, public Data API trades, and CLOB order books. For multi-day Polymarket
+price-history runs, use `POLYMARKET_FIDELITY=10` or higher if the CLOB API
+rejects denser requests. If the public Data API reports its historical trade
+offset cap after earlier pages were archived, the collector logs a warning and
+keeps the valid trade pages.
 
 ## Data Transformation
 
