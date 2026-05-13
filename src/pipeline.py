@@ -80,7 +80,7 @@ def build_parser() -> argparse.ArgumentParser:
     collect.add_argument(
         "--kalshi-period-interval",
         type=int,
-        default=60,
+        default=1,
         help="Kalshi candlestick interval in minutes.",
     )
     collect.add_argument(
@@ -263,7 +263,7 @@ def collect_commands(
     *,
     start: str,
     end: str,
-    kalshi_period_interval: int = 60,
+    kalshi_period_interval: int = 1,
     polymarket_interval: str = "1m",
     polymarket_fidelity: int = 10,
 ) -> list[Command]:
@@ -373,7 +373,7 @@ def run_collect(
     start: str,
     end: str,
     platform_selection: str,
-    kalshi_period_interval: int = 60,
+    kalshi_period_interval: int = 1,
     polymarket_interval: str = "1m",
     polymarket_fidelity: int = 10,
     runner: Runner | None = None,

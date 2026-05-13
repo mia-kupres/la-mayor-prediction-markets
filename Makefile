@@ -3,7 +3,8 @@ PYTHON_VERSION ?= python3.13
 START ?=
 END ?=
 QUERY ?= los angeles mayor
-KALSHI_PERIOD_INTERVAL ?= 60
+PLATFORM ?= configured
+KALSHI_PERIOD_INTERVAL ?= 1
 POLYMARKET_INTERVAL ?= 1m
 POLYMARKET_FIDELITY ?= 10
 
@@ -15,7 +16,7 @@ help:
 	@echo "  make doctor            Inspect config, raw archives, and clean outputs"
 	@echo "  make discover-preview  Preview market discovery YAML"
 	@echo "  make discover-write    Write discovered markets to config/markets.yaml for review"
-	@echo "  make collect START=YYYY-MM-DD END=YYYY-MM-DD"
+	@echo "  make collect START=YYYY-MM-DD END=YYYY-MM-DD [PLATFORM=kalshi|polymarket|configured]"
 	@echo "  make normalize         Rebuild clean Parquet tables from archived raw data"
 	@echo "  make analyze           Rebuild event and analysis outputs"
 	@echo "  make reproduce         Run normalize, analyze, and tests from archived raw data"
@@ -41,7 +42,7 @@ collect:
 		echo "Usage: make collect START=YYYY-MM-DD END=YYYY-MM-DD"; \
 		exit 2; \
 	fi
-	$(PYTHON) -m src.pipeline collect --start "$(START)" --end "$(END)" --kalshi-period-interval "$(KALSHI_PERIOD_INTERVAL)" --polymarket-interval "$(POLYMARKET_INTERVAL)" --polymarket-fidelity "$(POLYMARKET_FIDELITY)"
+	$(PYTHON) -m src.pipeline collect --start "$(START)" --end "$(END)" --platform "$(PLATFORM)" --kalshi-period-interval "$(KALSHI_PERIOD_INTERVAL)" --polymarket-interval "$(POLYMARKET_INTERVAL)" --polymarket-fidelity "$(POLYMARKET_FIDELITY)"
 
 normalize:
 	$(PYTHON) -m src.pipeline normalize

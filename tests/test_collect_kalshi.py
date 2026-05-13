@@ -78,6 +78,60 @@ def test_collect_kalshi_data_archives_all_endpoint_types(tmp_path: Path) -> None
     assert trade_records[1]["request"]["params"]["cursor"] == "next"
 
 
+def test_collect_kalshi_candlesticks_splits_dense_multi_market_windows(
+    tmp_path: Path,
+) -> None:
+    candlestick_requests: list[dict[str, str]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        path = request.url.path
+        if path.endswith("/markets/candlesticks"):
+            candlestick_requests.append(dict(request.url.params))
+            return httpx.Response(200, json={"candlesticks": {}})
+        raise AssertionError(f"Unexpected request path: {path}")
+
+    tickers = [f"KXMAYORLA-26-C{index:02d}" for index in range(10)]
+    config = ProjectConfig(
+        kalshi={
+            "markets": [
+                {"candidate": f"Candidate {index}", "ticker": ticker}
+                for index, ticker in enumerate(tickers)
+            ]
+        }
+    )
+    settings = RuntimeSettings(kalshi_api_base_url="https://kalshi.test/trade-api/v2")
+    start = datetime(2026, 5, 1, tzinfo=UTC)
+    end = datetime(2026, 5, 2, tzinfo=UTC)
+
+    summary = collect_kalshi_data(
+        config=config,
+        settings=settings,
+        start=start,
+        end=end,
+        raw_dir=tmp_path,
+        client=httpx.Client(transport=httpx.MockTransport(handler)),
+        period_interval=1,
+        include_market_metadata=False,
+        include_trades=False,
+        include_orderbooks=False,
+        retries=0,
+        backoff_seconds=0,
+    )
+
+    start_ts = int(start.timestamp())
+    end_ts = int(end.timestamp())
+    first_window_end = start_ts + (1_000 * 60) - 1
+
+    assert summary.records_written == {"candlesticks": 2}
+    assert len(candlestick_requests) == 2
+    assert candlestick_requests[0]["period_interval"] == "1"
+    assert candlestick_requests[0]["market_tickers"] == ",".join(tickers)
+    assert int(candlestick_requests[0]["start_ts"]) == start_ts
+    assert int(candlestick_requests[0]["end_ts"]) == first_window_end
+    assert int(candlestick_requests[1]["start_ts"]) == first_window_end + 1
+    assert int(candlestick_requests[1]["end_ts"]) == end_ts
+
+
 def test_collect_kalshi_data_no_configured_markets(tmp_path: Path) -> None:
     summary = collect_kalshi_data(
         config=ProjectConfig(),

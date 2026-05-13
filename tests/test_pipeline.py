@@ -98,7 +98,7 @@ kalshi:
 
     assert len(commands) == 1
     assert commands[0][commands[0].index("-m") + 1] == "src.collect.kalshi"
-    assert commands[0][commands[0].index("--period-interval") + 1] == "60"
+    assert commands[0][commands[0].index("--period-interval") + 1] == "1"
 
 
 def test_inspect_project_reports_unreviewed_and_raw_status(tmp_path: Path) -> None:

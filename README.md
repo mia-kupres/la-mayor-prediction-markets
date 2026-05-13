@@ -142,10 +142,10 @@ rejects denser requests. If the public Data API reports its historical trade
 offset cap after earlier pages were archived, the collector logs a warning and
 keeps the valid trade pages.
 
-Kalshi collection defaults to 60-minute candlesticks for multi-day windows to
-stay under the public API candlestick cap. Override with
-`KALSHI_PERIOD_INTERVAL=...` only after confirming the selected market count and
-date range fit within the API limit.
+Kalshi collection defaults to 1-minute candlesticks. The collector splits
+multi-day requests into time chunks so each batch stays under the public API
+candlestick cap. Override with `KALSHI_PERIOD_INTERVAL=60` or `1440` only when
+you intentionally want coarser data.
 
 ## Data Transformation
 

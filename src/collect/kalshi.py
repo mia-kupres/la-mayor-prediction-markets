@@ -23,7 +23,9 @@ from src.common.time import format_utc, to_utc, utc_now
 
 DEFAULT_RAW_DIR = Path("data/raw/kalshi")
 DEFAULT_PAGE_LIMIT = 1000
-DEFAULT_PERIOD_INTERVAL = 60
+DEFAULT_PERIOD_INTERVAL = 1
+MAX_CANDLESTICKS_PER_REQUEST = 10_000
+MAX_MARKETS_PER_CANDLESTICK_REQUEST = 100
 LOGGER = get_logger(__name__)
 
 
@@ -44,6 +46,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--config-path", default=str(DEFAULT_CONFIG_PATH))
     parser.add_argument("--raw-dir", default=str(DEFAULT_RAW_DIR))
     parser.add_argument("--period-interval", type=int, default=DEFAULT_PERIOD_INTERVAL)
+    parser.add_argument(
+        "--max-candlesticks-per-request",
+        type=int,
+        default=MAX_CANDLESTICKS_PER_REQUEST,
+    )
     parser.add_argument("--page-limit", type=int, default=DEFAULT_PAGE_LIMIT)
     parser.add_argument("--orderbook-depth", type=int, default=100)
     parser.add_argument("--max-trade-pages", type=int, default=25)
@@ -63,6 +70,7 @@ def collect_kalshi_data(
     raw_dir: Path = DEFAULT_RAW_DIR,
     client: httpx.Client | None = None,
     period_interval: int = DEFAULT_PERIOD_INTERVAL,
+    max_candlesticks_per_request: int = MAX_CANDLESTICKS_PER_REQUEST,
     page_limit: int = DEFAULT_PAGE_LIMIT,
     orderbook_depth: int = 100,
     max_trade_pages: int = 25,
@@ -115,6 +123,7 @@ def collect_kalshi_data(
                 start_ts=start_ts,
                 end_ts=end_ts,
                 period_interval=period_interval,
+                max_candlesticks_per_request=max_candlesticks_per_request,
                 counts=counts,
                 retries=retries,
                 backoff_seconds=backoff_seconds,
@@ -192,34 +201,42 @@ def _collect_kalshi_candlesticks(
     start_ts: int,
     end_ts: int,
     period_interval: int,
+    max_candlesticks_per_request: int,
     counts: Counter[str],
     retries: int,
     backoff_seconds: float,
 ) -> None:
-    for ticker_chunk in _chunked(tickers, 100):
-        params = {
-            "market_tickers": ",".join(ticker_chunk),
-            "start_ts": start_ts,
-            "end_ts": end_ts,
-            "period_interval": period_interval,
-        }
-        response = request_json(
-            client,
-            "GET",
-            f"{base_url}/markets/candlesticks",
-            params=params,
-            retries=retries,
-            backoff_seconds=backoff_seconds,
-        )
-        _archive_response(
-            sink,
-            "candlesticks",
-            "GET",
-            "/markets/candlesticks",
-            params,
-            response,
-            counts,
-        )
+    for ticker_chunk in _chunked(tickers, MAX_MARKETS_PER_CANDLESTICK_REQUEST):
+        for window_start_ts, window_end_ts in _candlestick_time_windows(
+            start_ts=start_ts,
+            end_ts=end_ts,
+            period_interval=period_interval,
+            market_count=len(ticker_chunk),
+            max_candlesticks_per_request=max_candlesticks_per_request,
+        ):
+            params = {
+                "market_tickers": ",".join(ticker_chunk),
+                "start_ts": window_start_ts,
+                "end_ts": window_end_ts,
+                "period_interval": period_interval,
+            }
+            response = request_json(
+                client,
+                "GET",
+                f"{base_url}/markets/candlesticks",
+                params=params,
+                retries=retries,
+                backoff_seconds=backoff_seconds,
+            )
+            _archive_response(
+                sink,
+                "candlesticks",
+                "GET",
+                "/markets/candlesticks",
+                params,
+                response,
+                counts,
+            )
 
 
 def _collect_kalshi_trades(
@@ -314,6 +331,38 @@ def _chunked(items: list[str], size: int) -> Iterable[list[str]]:
         yield items[index : index + size]
 
 
+def _candlestick_time_windows(
+    *,
+    start_ts: int,
+    end_ts: int,
+    period_interval: int,
+    market_count: int,
+    max_candlesticks_per_request: int,
+) -> Iterable[tuple[int, int]]:
+    if period_interval <= 0:
+        raise ValueError("period_interval must be positive")
+    if market_count <= 0:
+        return
+    if max_candlesticks_per_request <= 0:
+        raise ValueError("max_candlesticks_per_request must be positive")
+    if start_ts > end_ts:
+        raise ValueError("start must be before or equal to end")
+
+    max_periods = max_candlesticks_per_request // market_count
+    if max_periods < 1:
+        raise ValueError(
+            "max_candlesticks_per_request must be at least the number of markets "
+            "in each request"
+        )
+
+    window_seconds = max_periods * period_interval * 60
+    current_start = start_ts
+    while current_start <= end_ts:
+        current_end = min(end_ts, current_start + window_seconds - 1)
+        yield current_start, current_end
+        current_start = current_end + 1
+
+
 def parse_cli_datetime(value: str, *, end_of_day: bool = False) -> datetime:
     if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
         suffix = "T23:59:59+00:00" if end_of_day else "T00:00:00+00:00"
@@ -334,6 +383,7 @@ def main(argv: list[str] | None = None) -> int:
             end=parse_cli_datetime(args.end, end_of_day=True),
             raw_dir=Path(args.raw_dir),
             period_interval=args.period_interval,
+            max_candlesticks_per_request=args.max_candlesticks_per_request,
             page_limit=args.page_limit,
             orderbook_depth=args.orderbook_depth,
             max_trade_pages=args.max_trade_pages,

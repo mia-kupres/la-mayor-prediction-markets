@@ -88,9 +88,10 @@ The Makefile defaults Polymarket price-history collection to `interval=1m` and
 range and density.
 
 The Makefile defaults Kalshi candlestick collection to
-`KALSHI_PERIOD_INTERVAL=60` for multi-day windows. The public API caps the total
-candlestick count per request, so denser intervals can fail when several
-markets are collected together.
+`KALSHI_PERIOD_INTERVAL=1`. The public API caps the total candlestick count per
+request, so the collector splits multi-day Kalshi candle requests into safe
+time chunks. Use `KALSHI_PERIOD_INTERVAL=60` or `1440` only when coarser data is
+intentional.
 
 The public Polymarket Data API can cap historical trade pagination. If it
 returns the offset-cap error after prior pages were archived, the collector logs
