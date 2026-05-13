@@ -111,6 +111,48 @@ EVENT_WINDOWS_SCHEMA = pa.schema(
     ]
 )
 
+LEAD_LAG_SUMMARY_SCHEMA = pa.schema(
+    [
+        pa.field("candidate", pa.string()),
+        pa.field("conclusion", pa.string()),
+        pa.field("best_lag_minutes", pa.int64()),
+        pa.field("best_correlation", pa.float64()),
+        pa.field("correlation_observations", pa.int64()),
+        pa.field("regression_direction", pa.string()),
+        pa.field("regression_p_value", pa.float64()),
+        pa.field("evidence", pa.string()),
+    ]
+)
+
+LEAD_LAG_CORRELATIONS_SCHEMA = pa.schema(
+    [
+        pa.field("candidate", pa.string()),
+        pa.field("lag_minutes", pa.int64()),
+        pa.field("lead_platform", pa.string()),
+        pa.field("correlation", pa.float64()),
+        pa.field("observations", pa.int64()),
+    ]
+)
+
+LEAD_LAG_REGRESSIONS_SCHEMA = pa.schema(
+    [
+        pa.field("candidate", pa.string()),
+        pa.field("direction", pa.string()),
+        pa.field("dependent_variable", pa.string()),
+        pa.field("predictor", pa.string()),
+        pa.field("lag_minutes", pa.int64()),
+        pa.field("coefficient", pa.float64()),
+        pa.field("std_error", pa.float64()),
+        pa.field("t_stat", pa.float64()),
+        pa.field("p_value", pa.float64()),
+        pa.field("observations", pa.int64()),
+        pa.field("r_squared", pa.float64()),
+        pa.field("adj_r_squared", pa.float64()),
+        pa.field("status", pa.string()),
+        pa.field("error", pa.string()),
+    ]
+)
+
 CLEAN_TABLE_SCHEMAS: dict[str, pa.Schema] = {
     "markets": MARKETS_SCHEMA,
     "contracts": CONTRACTS_SCHEMA,
@@ -118,6 +160,9 @@ CLEAN_TABLE_SCHEMAS: dict[str, pa.Schema] = {
     "trades": TRADES_SCHEMA,
     "events": EVENTS_SCHEMA,
     "event_windows": EVENT_WINDOWS_SCHEMA,
+    "lead_lag_summary": LEAD_LAG_SUMMARY_SCHEMA,
+    "lead_lag_correlations": LEAD_LAG_CORRELATIONS_SCHEMA,
+    "lead_lag_regressions": LEAD_LAG_REGRESSIONS_SCHEMA,
 }
 
 

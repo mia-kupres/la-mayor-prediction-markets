@@ -11,12 +11,19 @@ from typing import Any
 import pandas as pd
 import statsmodels.api as sm
 
+from src.common.io import write_parquet_atomic
 from src.common.logging import configure_logging, get_logger
+from src.common.schema import (LEAD_LAG_CORRELATIONS_SCHEMA,
+                               LEAD_LAG_REGRESSIONS_SCHEMA,
+                               LEAD_LAG_SUMMARY_SCHEMA)
 from src.transform.common import frame_for_schema, read_clean_table
 
 LOGGER = get_logger(__name__)
 
 PRICE_SNAPSHOTS_PATH = Path("data/clean/price_snapshots.parquet")
+LEAD_LAG_SUMMARY_PATH = Path("data/clean/lead_lag_summary.parquet")
+LEAD_LAG_CORRELATIONS_PATH = Path("data/clean/lead_lag_correlations.parquet")
+LEAD_LAG_REGRESSIONS_PATH = Path("data/clean/lead_lag_regressions.parquet")
 
 KALSHI = "kalshi"
 POLYMARKET = "polymarket"
@@ -52,6 +59,15 @@ def build_parser() -> argparse.ArgumentParser:
         description="Compare Kalshi and Polymarket timing by candidate."
     )
     parser.add_argument("--price-path", default=str(PRICE_SNAPSHOTS_PATH))
+    parser.add_argument("--summary-output-path", default=str(LEAD_LAG_SUMMARY_PATH))
+    parser.add_argument(
+        "--correlations-output-path",
+        default=str(LEAD_LAG_CORRELATIONS_PATH),
+    )
+    parser.add_argument(
+        "--regressions-output-path",
+        default=str(LEAD_LAG_REGRESSIONS_PATH),
+    )
     parser.add_argument(
         "--candidate",
         action="append",
@@ -81,6 +97,43 @@ def build_parser() -> argparse.ArgumentParser:
         help="Minimum paired observations required for correlation/regression.",
     )
     return parser
+
+
+def write_lead_lag_outputs(
+    result: LeadLagResult,
+    *,
+    summary_output_path: Path | str = LEAD_LAG_SUMMARY_PATH,
+    correlations_output_path: Path | str = LEAD_LAG_CORRELATIONS_PATH,
+    regressions_output_path: Path | str = LEAD_LAG_REGRESSIONS_PATH,
+) -> dict[str, Path]:
+    """Persist reusable lead-lag output tables."""
+
+    summary = _lead_lag_frame_for_schema(result.summary, "lead_lag_summary")
+    correlations = _lead_lag_frame_for_schema(
+        result.correlations,
+        "lead_lag_correlations",
+    )
+    regressions = _lead_lag_frame_for_schema(
+        result.regression_results,
+        "lead_lag_regressions",
+    )
+    return {
+        "summary": write_parquet_atomic(
+            summary,
+            Path(summary_output_path),
+            schema=LEAD_LAG_SUMMARY_SCHEMA,
+        ),
+        "correlations": write_parquet_atomic(
+            correlations,
+            Path(correlations_output_path),
+            schema=LEAD_LAG_CORRELATIONS_SCHEMA,
+        ),
+        "regressions": write_parquet_atomic(
+            regressions,
+            Path(regressions_output_path),
+            schema=LEAD_LAG_REGRESSIONS_SCHEMA,
+        ),
+    }
 
 
 def load_price_snapshots(path: Path | str = PRICE_SNAPSHOTS_PATH) -> pd.DataFrame:
@@ -471,6 +524,20 @@ def _prepare_price_snapshots(frame: pd.DataFrame) -> pd.DataFrame:
     return frame.reset_index(drop=True)
 
 
+def _lead_lag_frame_for_schema(frame: pd.DataFrame, table_name: str) -> pd.DataFrame:
+    prepared = frame_for_schema(frame.to_dict("records"), table_name)
+    integer_columns = {
+        "lead_lag_summary": ["best_lag_minutes", "correlation_observations"],
+        "lead_lag_correlations": ["lag_minutes", "observations"],
+        "lead_lag_regressions": ["lag_minutes", "observations"],
+    }[table_name]
+    for column in integer_columns:
+        prepared[column] = pd.to_numeric(prepared[column], errors="coerce").astype(
+            "Int64"
+        )
+    return prepared
+
+
 def _prepare_aligned_prices(frame: pd.DataFrame) -> pd.DataFrame:
     columns = _aligned_columns()
     if frame.empty:
@@ -742,6 +809,18 @@ def main(argv: list[str] | None = None) -> int:
         forward_fill_tolerance=tolerance,
         max_lag_minutes=args.max_lag_minutes,
         min_observations=args.min_observations,
+    )
+    written = write_lead_lag_outputs(
+        result,
+        summary_output_path=args.summary_output_path,
+        correlations_output_path=args.correlations_output_path,
+        regressions_output_path=args.regressions_output_path,
+    )
+    LOGGER.info(
+        "Wrote lead-lag outputs: summary=%s correlations=%s regressions=%s",
+        written["summary"],
+        written["correlations"],
+        written["regressions"],
     )
     if result.aligned_prices.empty:
         print(

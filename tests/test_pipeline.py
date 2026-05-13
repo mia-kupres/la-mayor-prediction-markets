@@ -53,6 +53,16 @@ def test_reproduce_builds_ordered_commands_from_archived_raw(tmp_path: Path) -> 
         "src.analysis.lead_lag",
         "pytest",
     ]
+    lead_lag_command = commands[3]
+    assert lead_lag_command[lead_lag_command.index("--summary-output-path") + 1] == str(
+        paths.clean_dir / "lead_lag_summary.parquet"
+    )
+    assert lead_lag_command[
+        lead_lag_command.index("--correlations-output-path") + 1
+    ] == str(paths.clean_dir / "lead_lag_correlations.parquet")
+    assert lead_lag_command[
+        lead_lag_command.index("--regressions-output-path") + 1
+    ] == str(paths.clean_dir / "lead_lag_regressions.parquet")
 
 
 def test_collect_uses_configured_platforms(tmp_path: Path) -> None:

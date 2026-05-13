@@ -11,7 +11,9 @@ from src.analysis.lead_lag import (InsufficientObservationsError,
                                    align_platform_prices, build_lagged_returns,
                                    compute_cross_correlations,
                                    fit_lagged_regression,
-                                   run_lagged_regressions, summarize_lead_lag)
+                                   run_lagged_regressions,
+                                   run_lead_lag_analysis, summarize_lead_lag,
+                                   write_lead_lag_outputs)
 
 
 def test_align_platform_prices_respects_forward_fill_limit() -> None:
@@ -166,6 +168,49 @@ def test_summary_identifies_kalshi_leading_evidence() -> None:
     assert summary.iloc[0]["candidate"] == "Karen Bass"
     assert summary.iloc[0]["conclusion"] == "kalshi_leads"
     assert summary.iloc[0]["best_lag_minutes"] == 1
+
+
+def test_write_lead_lag_outputs_persists_parquet_tables(tmp_path) -> None:
+    price_path = tmp_path / "price_snapshots.parquet"
+    summary_path = tmp_path / "lead_lag_summary.parquet"
+    correlations_path = tmp_path / "lead_lag_correlations.parquet"
+    regressions_path = tmp_path / "lead_lag_regressions.parquet"
+    prices = pd.DataFrame(
+        [
+            _price_row(
+                row["timestamp_utc"],
+                platform="kalshi",
+                midpoint=row["kalshi_price"],
+            )
+            for row in _kalshi_leads_fixture().to_dict("records")
+        ]
+        + [
+            _price_row(
+                row["timestamp_utc"],
+                platform="polymarket",
+                midpoint=row["polymarket_price"],
+            )
+            for row in _kalshi_leads_fixture().to_dict("records")
+        ]
+    )
+    prices.to_parquet(price_path, index=False)
+
+    result = run_lead_lag_analysis(
+        price_path=price_path,
+        max_lag_minutes=1,
+        min_observations=20,
+    )
+    written = write_lead_lag_outputs(
+        result,
+        summary_output_path=summary_path,
+        correlations_output_path=correlations_path,
+        regressions_output_path=regressions_path,
+    )
+
+    assert set(written) == {"summary", "correlations", "regressions"}
+    assert pd.read_parquet(summary_path).iloc[0]["conclusion"] == "kalshi_leads"
+    assert len(pd.read_parquet(correlations_path)) == 3
+    assert not pd.read_parquet(regressions_path).empty
 
 
 def _price_row(

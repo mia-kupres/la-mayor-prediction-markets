@@ -216,7 +216,9 @@ minimum observation threshold is not met. For multi-day Polymarket price
 history, keep the lead-lag forward-fill window at least as wide as the
 collection fidelity; the default is 15 minutes to support the current
 `POLYMARKET_FIDELITY=10` workflow. Inspect `price_snapshots.parquet` and the
-notebook coverage tables before changing thresholds.
+notebook coverage tables before changing thresholds. The persisted outputs are
+`lead_lag_summary.parquet`, `lead_lag_correlations.parquet`, and
+`lead_lag_regressions.parquet` under `data/clean/`.
 
 Notebook import errors:
 

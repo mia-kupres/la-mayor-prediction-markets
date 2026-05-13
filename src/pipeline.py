@@ -208,6 +208,9 @@ def inspect_project(paths: PipelinePaths) -> DoctorReport:
             "trades",
             "events",
             "event_windows",
+            "lead_lag_summary",
+            "lead_lag_correlations",
+            "lead_lag_regressions",
         )
     }
     return DoctorReport(
@@ -348,6 +351,12 @@ def analysis_commands(paths: PipelinePaths) -> list[Command]:
             "src.analysis.lead_lag",
             "--price-path",
             str(paths.clean_dir / "price_snapshots.parquet"),
+            "--summary-output-path",
+            str(paths.clean_dir / "lead_lag_summary.parquet"),
+            "--correlations-output-path",
+            str(paths.clean_dir / "lead_lag_correlations.parquet"),
+            "--regressions-output-path",
+            str(paths.clean_dir / "lead_lag_regressions.parquet"),
         ],
     ]
 

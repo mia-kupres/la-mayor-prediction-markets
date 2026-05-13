@@ -16,6 +16,12 @@ def test_get_columns_for_price_snapshots() -> None:
     assert get_schema("price_snapshots").field("timestamp_utc").type.tz == "UTC"
 
 
+def test_get_columns_for_lead_lag_outputs() -> None:
+    assert "conclusion" in get_columns("lead_lag_summary")
+    assert "correlation" in get_columns("lead_lag_correlations")
+    assert "p_value" in get_columns("lead_lag_regressions")
+
+
 def test_validate_columns_reports_missing_columns() -> None:
     with pytest.raises(ValueError, match="missing required columns"):
         validate_columns("markets", ["platform"])

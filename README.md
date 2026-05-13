@@ -191,7 +191,10 @@ cross-platform gaps, cross-correlations, and directional lagged regressions,
 then prints a candidate summary identifying Kalshi leads, Polymarket leads, or
 inconclusive evidence. The default forward-fill window is 15 minutes so
 multi-day Polymarket price history sampled about every 10 minutes can still
-produce returns when a new observation arrives.
+produce returns when a new observation arrives. `make analyze` and
+`make reproduce` write `lead_lag_summary.parquet`,
+`lead_lag_correlations.parquet`, and `lead_lag_regressions.parquet` under
+`data/clean/`.
 
 The notebooks should remain presentation layers over code in `src/analysis/`.
 
