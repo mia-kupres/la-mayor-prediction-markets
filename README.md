@@ -57,6 +57,40 @@ cp .env.example .env
 
 Do not commit `.env`.
 
+## Reproducible Workflow
+
+Inspect whether the repo has reviewed config, raw archives, and clean outputs:
+
+```bash
+python -m src.pipeline doctor
+```
+
+From a fresh clone with archived raw data already under `data/raw/`, rebuild the
+clean tables, analysis outputs, and run tests with:
+
+```bash
+python -m src.pipeline reproduce
+```
+
+The command fails early with an actionable message if `config/markets.yaml` or
+required raw archives are missing. To collect new raw archives first, provide an
+explicit date range:
+
+```bash
+python -m src.pipeline collect --start YYYY-MM-DD --end YYYY-MM-DD
+python -m src.pipeline reproduce
+```
+
+Equivalent Makefile shortcuts are available:
+
+```bash
+make setup
+make doctor
+make collect START=YYYY-MM-DD END=YYYY-MM-DD
+make reproduce
+make test
+```
+
 ## Data Collection
 
 Discover market identifiers first. By default this previews YAML on stdout and
@@ -80,6 +114,7 @@ Run collection modules from the repository root so relative paths resolve
 consistently:
 
 ```bash
+python -m src.pipeline collect --start YYYY-MM-DD --end YYYY-MM-DD
 python -m src.collect.kalshi --start YYYY-MM-DD --end YYYY-MM-DD
 python -m src.collect.polymarket --start YYYY-MM-DD --end YYYY-MM-DD
 ```
@@ -105,6 +140,7 @@ history, public Data API trades, and CLOB order books.
 Normalize raw archives into shared clean Parquet schemas:
 
 ```bash
+python -m src.pipeline normalize
 python -m src.transform.normalize_kalshi
 python -m src.transform.normalize_polymarket
 python -m src.transform.normalize_events
@@ -122,6 +158,7 @@ explicit IANA timezone, for example `America/Los_Angeles`.
 After clean data exists, run reusable analysis modules and notebooks:
 
 ```bash
+python -m src.pipeline analyze
 python -m src.analysis.event_study
 python -m src.analysis.lead_lag
 jupyter lab notebooks/
