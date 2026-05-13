@@ -23,6 +23,21 @@ cp .env.example .env
 
 Do not commit `.env`.
 
+## Command Reference
+
+| Command | What it does | Changes files? | When to use it |
+| --- | --- | --- | --- |
+| `make setup` | Creates `.venv`, upgrades `pip`, and installs `requirements.txt`. | Yes | First-time setup or rebuilding the local environment. |
+| `make doctor` | Checks config, reviewed market status, raw archives, and clean outputs. | No | Before and after collection or reproduction runs. |
+| `make discover-preview` | Prints discovered market config candidates without writing them. | No | Before deciding whether discovery results are relevant. |
+| `make discover-write` | Writes discovered market identifiers to `config/markets.yaml` for review. | Yes | After previewing discovery output and deciding to update config. |
+| `make collect START=YYYY-MM-DD END=YYYY-MM-DD` | Collects configured platform API responses into dated raw archives. | Yes | When adding a new bounded data window under `data/raw/`. |
+| `make normalize` | Rebuilds clean Parquet tables from archived raw data. | Yes | After collection or schema/normalization changes. |
+| `make analyze` | Regenerates event-study and lead-lag analysis outputs from clean tables. | Yes | After clean data or campaign event config changes. |
+| `make reproduce` | Runs normalization, analysis, and the automated test suite. | Yes | To rebuild generated outputs and validate the project end to end. |
+| `make test` | Runs the automated `pytest` suite. | No | After code changes or before committing. |
+| `make notebooks` | Starts Jupyter Lab in `notebooks/` with the project environment. | No | For interactive notebook review and chart generation. |
+
 ## Market Config Review
 
 Market discovery writes candidate records to `config/markets.yaml` with
