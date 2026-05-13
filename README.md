@@ -127,6 +127,10 @@ python -m src.analysis.lead_lag
 jupyter lab notebooks/
 ```
 
+In VS Code, select the repository `.venv` interpreter as the notebook kernel.
+The notebooks are configured with a `Python (.venv)` kernelspec and write
+exported charts under `notebooks/figures/`.
+
 The event-study command reads `data/clean/price_snapshots.parquet` and
 `data/clean/events.parquet`, then writes `data/clean/event_windows.parquet`
 with price offsets, pre/post volume and spread summaries, price changes, and
