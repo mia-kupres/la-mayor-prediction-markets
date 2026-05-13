@@ -8,7 +8,7 @@ KALSHI_PERIOD_INTERVAL ?= 1
 POLYMARKET_INTERVAL ?= 1m
 POLYMARKET_FIDELITY ?= 10
 
-.PHONY: help setup doctor discover-preview discover-write collect normalize analyze reproduce test notebooks
+.PHONY: help setup doctor discover-preview discover-write collect normalize analyze reproduce export-report test notebooks
 
 help:
 	@echo "Common workflows:"
@@ -20,6 +20,7 @@ help:
 	@echo "  make normalize         Rebuild clean Parquet tables from archived raw data"
 	@echo "  make analyze           Rebuild event and analysis outputs"
 	@echo "  make reproduce         Run normalize, analyze, and tests from archived raw data"
+	@echo "  make export-report     Rebuild the May 6 presentation package"
 	@echo "  make test              Run the test suite"
 	@echo "  make notebooks         Start Jupyter Lab in notebooks/"
 
@@ -52,6 +53,9 @@ analyze:
 
 reproduce:
 	$(PYTHON) -m src.pipeline reproduce
+
+export-report:
+	$(PYTHON) -m src.analysis.debate_report_package
 
 test:
 	$(PYTHON) -m pytest

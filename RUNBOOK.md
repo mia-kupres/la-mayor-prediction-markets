@@ -33,8 +33,9 @@ Do not commit `.env`.
 | `make discover-write` | Writes discovered market identifiers to `config/markets.yaml` for review. | Yes | After previewing discovery output and deciding to update config. |
 | `make collect START=YYYY-MM-DD END=YYYY-MM-DD` | Collects configured platform API responses into dated raw archives. | Yes | When adding a new bounded data window under `data/raw/`. |
 | `make normalize` | Rebuilds clean Parquet tables from archived raw data. | Yes | After collection or schema/normalization changes. |
-| `make analyze` | Regenerates event-study and lead-lag analysis outputs from clean tables. | Yes | After clean data or campaign event config changes. |
+| `make analyze` | Regenerates event-study, lead-lag, platform-gap, figure, and report-package outputs from clean tables. | Yes | After clean data or campaign event config changes. |
 | `make reproduce` | Runs normalization, analysis, and the automated test suite. | Yes | To rebuild generated outputs and validate the project end to end. |
+| `make export-report` | Regenerates the May 6 presentation package from clean artifacts and the deep-dive figure. | Yes | After changing the May 6 report, figure, or supporting analysis outputs. |
 | `make test` | Runs the automated `pytest` suite. | No | After code changes or before committing. |
 | `make notebooks` | Starts Jupyter Lab in `notebooks/` with the project environment. | No | For interactive notebook review and chart generation. |
 
@@ -130,6 +131,7 @@ src.analysis.event_study
 src.analysis.lead_lag
 src.analysis.platform_gaps
 src.analysis.debate_deep_dive
+src.analysis.debate_report_package
 pytest
 ```
 
@@ -163,6 +165,16 @@ notebooks/figures/
 The May 6 debate narrative chart is regenerated at
 `notebooks/figures/may_6_debate_deep_dive.png`.
 
+The May 6 presentation package is regenerated under:
+
+```text
+reports/may_6_debate_2026-05-13/
+```
+
+The package contains `index.html`, `may_6_debate_deck.md`,
+`speaker_notes.md`, `one_page_brief.md`, `manifest.json`, and a local figure
+asset under `assets/`.
+
 Clean Parquet files may be regenerated at any time from raw archives and config.
 
 ## Data Artifact Policy
@@ -176,6 +188,8 @@ be inspected and reproduced without repeating API calls.
   changes.
 - Keep notebook figures under `notebooks/figures/` when they support the
   current analysis checkpoint.
+- Keep generated report packages under `reports/` when they are tied to a
+  reviewed analysis checkpoint.
 - Never commit secrets, private exports, or manually edited raw data.
 
 ## Notebook Validation

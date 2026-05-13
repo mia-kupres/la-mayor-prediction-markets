@@ -386,6 +386,25 @@ def analysis_commands(paths: PipelinePaths) -> list[Command]:
             "--output-path",
             "notebooks/figures/may_6_debate_deep_dive.png",
         ],
+        [
+            sys.executable,
+            "-m",
+            "src.analysis.debate_report_package",
+            "--events-path",
+            str(paths.clean_dir / "events.parquet"),
+            "--event-windows-path",
+            str(paths.clean_dir / "event_windows.parquet"),
+            "--lead-lag-summary-path",
+            str(paths.clean_dir / "lead_lag_summary.parquet"),
+            "--platform-gap-timeseries-path",
+            str(paths.clean_dir / "platform_gap_timeseries.parquet"),
+            "--figure-path",
+            "notebooks/figures/may_6_debate_deep_dive.png",
+            "--report-path",
+            "codex_docs/MAY_6_DEBATE_REPORT_2026-05-13.md",
+            "--output-dir",
+            "reports/may_6_debate_2026-05-13",
+        ],
     ]
 
 

@@ -53,6 +53,7 @@ def test_reproduce_builds_ordered_commands_from_archived_raw(tmp_path: Path) -> 
         "src.analysis.lead_lag",
         "src.analysis.platform_gaps",
         "src.analysis.debate_deep_dive",
+        "src.analysis.debate_report_package",
         "pytest",
     ]
     lead_lag_command = commands[3]
@@ -82,6 +83,18 @@ def test_reproduce_builds_ordered_commands_from_archived_raw(tmp_path: Path) -> 
     assert (
         debate_command[debate_command.index("--output-path") + 1]
         == "notebooks/figures/may_6_debate_deep_dive.png"
+    )
+    package_command = commands[6]
+    assert package_command[
+        package_command.index("--platform-gap-timeseries-path") + 1
+    ] == str(paths.clean_dir / "platform_gap_timeseries.parquet")
+    assert (
+        package_command[package_command.index("--figure-path") + 1]
+        == "notebooks/figures/may_6_debate_deep_dive.png"
+    )
+    assert (
+        package_command[package_command.index("--output-dir") + 1]
+        == "reports/may_6_debate_2026-05-13"
     )
 
 

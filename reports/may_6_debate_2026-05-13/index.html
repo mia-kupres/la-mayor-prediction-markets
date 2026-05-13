@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>May 6 LA Mayor Debate Presentation</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #15191f;
+      --muted: #5d6775;
+      --line: #cfd7e3;
+      --accent: #1764ab;
+      --paper: #ffffff;
+      --band: #f3f6fa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: #dfe5ee;
+    }
+    .slide {
+      width: min(1180px, calc(100vw - 48px));
+      min-height: 664px;
+      margin: 24px auto;
+      padding: 54px 64px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 28px rgba(30, 42, 58, 0.14);
+      page-break-after: always;
+    }
+    h1 {
+      margin: 0 0 26px;
+      font-size: 42px;
+      line-height: 1.08;
+      letter-spacing: 0;
+      color: #10151c;
+    }
+    .subtitle {
+      font-size: 25px;
+      line-height: 1.35;
+      color: var(--accent);
+      margin-top: -8px;
+    }
+    p, li {
+      font-size: 24px;
+      line-height: 1.36;
+    }
+    ul {
+      margin: 0;
+      padding-left: 30px;
+    }
+    li + li {
+      margin-top: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 18px;
+    }
+    th, td {
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--band);
+      font-weight: 700;
+    }
+    td.num, th.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .chart {
+      display: block;
+      width: 100%;
+      max-height: 500px;
+      object-fit: contain;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .caption {
+      margin-top: 12px;
+      font-size: 18px;
+      color: var(--muted);
+    }
+    a { color: var(--accent); }
+    @media print {
+      body { background: #fff; }
+      .slide {
+        width: 100%;
+        min-height: 7.5in;
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+      }
+      @page { size: landscape; margin: 0.35in; }
+    }
+  </style>
+</head>
+<body>
+<section class="slide"><h1>May 6 LA Mayor Debate</h1><p class="subtitle">Prediction-market reaction across Kalshi and Polymarket</p><ul><li>Event: NBC4 and Telemundo 52 Los Angeles mayoral debate</li><li>Time: Wednesday, May 6, 2026, 5:00-6:00 PM PDT</li><li>Candidates: Karen Bass, Nithya Raman, Spencer Pratt</li></ul></section>
+<section class="slide"><h1>Executive Takeaway</h1><ul><li>Both platforms repriced Bass and Pratt upward after the debate.</li><li>Both platforms repriced Raman sharply downward.</li><li>The main signal is visible from +6h through +72h, not at +1h.</li><li>This is market-reaction evidence, not a causal estimate.</li></ul></section>
+<section class="slide"><h1>Event Anchor And Scope</h1><table><thead><tr><th class="">Field</th><th class="">Value</th></tr></thead><tbody><tr><td>Event ID</td><td><code>nbc4_telemundo_debate_2026_05_06</code></td></tr><tr><td>Local time</td><td>Wednesday, May 6, 2026, 5:00-6:00 PM PDT</td></tr><tr><td>UTC anchor</td><td>2026-05-07T00:00:00+00:00</td></tr><tr><td>Candidates</td><td>Karen Bass, Nithya Raman, Spencer Pratt</td></tr><tr><td>Source</td><td><a href="https://www.nbclosangeles.com/news/local/candidates-invited-for-nbc4-and-telemundo-52-california-gubernatorial-and-los-angeles-mayoral-debates-announced/3884578/">NBC4</a></td></tr></tbody></table></section>
+<section class="slide"><h1>Core Figure</h1><img class="chart" src="assets/may_6_debate_deep_dive.png" alt="May 6 debate deep dive"><p class="caption">The shaded band is the scheduled debate hour; the dotted marker is +24h.</p></section>
+<section class="slide"><h1>Event-Window Moves</h1><p>Price changes are probability-point moves relative to debate start.</p><table><thead><tr><th class="">Candidate</th><th class="">Platform</th><th class="num">Start</th><th class="num">+1h</th><th class="num">+6h</th><th class="num">+24h</th><th class="num">+72h</th></tr></thead><tbody><tr><td>Karen Bass</td><td>Kalshi</td><td class="num">29.5%</td><td class="num">-3.5 pp</td><td class="num">+19.0 pp</td><td class="num">+18.5 pp</td><td class="num">+19.0 pp</td></tr><tr><td>Karen Bass</td><td>Polymarket</td><td class="num">27.5%</td><td class="num">-2.0 pp</td><td class="num">+19.5 pp</td><td class="num">+18.5 pp</td><td class="num">+21.0 pp</td></tr><tr><td>Nithya Raman</td><td>Kalshi</td><td class="num">51.5%</td><td class="num">+4.0 pp</td><td class="num">-21.0 pp</td><td class="num">-23.0 pp</td><td class="num">-33.0 pp</td></tr><tr><td>Nithya Raman</td><td>Polymarket</td><td class="num">54.5%</td><td class="num">0.0 pp</td><td class="num">-24.0 pp</td><td class="num">-28.0 pp</td><td class="num">-36.0 pp</td></tr><tr><td>Spencer Pratt</td><td>Kalshi</td><td class="num">16.5%</td><td class="num">0.0 pp</td><td class="num">+5.5 pp</td><td class="num">+8.0 pp</td><td class="num">+12.5 pp</td></tr><tr><td>Spencer Pratt</td><td>Polymarket</td><td class="num">13.5%</td><td class="num">+1.0 pp</td><td class="num">+9.0 pp</td><td class="num">+10.0 pp</td><td class="num">+11.0 pp</td></tr></tbody></table></section>
+<section class="slide"><h1>Karen Bass</h1><ul><li>Cleanest positive reaction case: a small one-hour dip followed by large gains on both platforms.</li><li>Kalshi: 24h +18.5 pp, 72h +19.0 pp.</li><li>Polymarket: 24h +18.5 pp, 72h +21.0 pp.</li><li>Lead-lag: kalshi_leads, best lag 7m, correlation 0.1941.</li><li>Debate-window gap: mean Kalshi-minus-Polymarket +2.8 pp; mean absolute gap 2.8 pp.</li></ul></section>
+<section class="slide"><h1>Nithya Raman</h1><ul><li>Cleanest negative reaction case: large declines on both platforms by +6h, +24h, and +72h.</li><li>Kalshi: 24h -23.0 pp, 72h -33.0 pp.</li><li>Polymarket: 24h -28.0 pp, 72h -36.0 pp.</li><li>Lead-lag: kalshi_leads, best lag 8m, correlation 0.1402.</li><li>Debate-window gap: mean Kalshi-minus-Polymarket -2.0 pp; mean absolute gap 2.3 pp.</li></ul></section>
+<section class="slide"><h1>Spencer Pratt</h1><ul><li>Positive repricing case, but less clean because the window overlaps separate campaign news.</li><li>Kalshi: 24h +8.0 pp, 72h +12.5 pp.</li><li>Polymarket: 24h +10.0 pp, 72h +11.0 pp.</li><li>Lead-lag: kalshi_leads, best lag 5m, correlation 0.0321.</li><li>Debate-window gap: mean Kalshi-minus-Polymarket +3.0 pp; mean absolute gap 3.0 pp.</li></ul></section>
+<section class="slide"><h1>Timing And Platform Gaps</h1><p>Lead-lag labels use the full May 1-12 window. Gap summaries use t-6h through t+24h around the debate.</p><table><thead><tr><th class="">Candidate</th><th class="">Conclusion</th><th class="num">Best lag</th><th class="num">Best corr.</th><th class="num">Reg. p-value</th></tr></thead><tbody><tr><td>Karen Bass</td><td>kalshi_leads</td><td class="num">7m</td><td class="num">0.1941</td><td class="num">2.23e-124</td></tr><tr><td>Nithya Raman</td><td>kalshi_leads</td><td class="num">8m</td><td class="num">0.1402</td><td class="num">2.29e-69</td></tr><tr><td>Spencer Pratt</td><td>kalshi_leads</td><td class="num">5m</td><td class="num">0.0321</td><td class="num">5.61e-07</td></tr></tbody></table><table><thead><tr><th class="">Candidate</th><th class="num">Mean gap</th><th class="num">Mean abs.</th><th class="num">Max abs.</th><th class="num">First</th><th class="num">Last</th></tr></thead><tbody><tr><td>Karen Bass</td><td class="num">+2.8 pp</td><td class="num">2.8 pp</td><td class="num">12.5 pp</td><td class="num">+2.0 pp</td><td class="num">+2.0 pp</td></tr><tr><td>Nithya Raman</td><td class="num">-2.0 pp</td><td class="num">2.3 pp</td><td class="num">9.5 pp</td><td class="num">-2.0 pp</td><td class="num">+2.0 pp</td></tr><tr><td>Spencer Pratt</td><td class="num">+3.0 pp</td><td class="num">3.0 pp</td><td class="num">6.0 pp</td><td class="num">+4.0 pp</td><td class="num">+1.0 pp</td></tr></tbody></table></section>
+<section class="slide"><h1>Limits And Next Work</h1><ul><li>No causal estimate of the debate effect.</li><li>Pratt overlaps the Guardian AI-ad report later that evening.</li><li>Volume conclusions are not supported by the current event table.</li><li>Current follow-up ends with the May 1-12 collection window.</li><li>Next work: extend collection beyond May 12 and rerun the package.</li></ul></section>
+</body>
+</html>

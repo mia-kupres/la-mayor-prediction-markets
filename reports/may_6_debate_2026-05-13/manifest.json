@@ -1,0 +1,29 @@
+{
+  "candidates": [
+    "Karen Bass",
+    "Nithya Raman",
+    "Spencer Pratt"
+  ],
+  "event_end_utc": "2026-05-07T01:00:00+00:00",
+  "event_id": "nbc4_telemundo_debate_2026_05_06",
+  "event_name": "NBC4 and Telemundo 52 Los Angeles mayoral debate",
+  "event_start_utc": "2026-05-07T00:00:00+00:00",
+  "outputs": {
+    "figure": "reports/may_6_debate_2026-05-13/assets/may_6_debate_deep_dive.png",
+    "html_deck": "reports/may_6_debate_2026-05-13/index.html",
+    "manifest": "reports/may_6_debate_2026-05-13/manifest.json",
+    "markdown_deck": "reports/may_6_debate_2026-05-13/may_6_debate_deck.md",
+    "one_page_brief": "reports/may_6_debate_2026-05-13/one_page_brief.md",
+    "readme": "reports/may_6_debate_2026-05-13/README.md",
+    "speaker_notes": "reports/may_6_debate_2026-05-13/speaker_notes.md"
+  },
+  "package_version": "2026-05-13",
+  "source_artifacts": {
+    "event_windows": "data/clean/event_windows.parquet",
+    "events": "data/clean/events.parquet",
+    "figure": "notebooks/figures/may_6_debate_deep_dive.png",
+    "lead_lag_summary": "data/clean/lead_lag_summary.parquet",
+    "platform_gap_timeseries": "data/clean/platform_gap_timeseries.parquet",
+    "report": "codex_docs/MAY_6_DEBATE_REPORT_2026-05-13.md"
+  }
+}

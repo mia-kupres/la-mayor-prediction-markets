@@ -36,6 +36,7 @@ data/raw/         append-only API archives
 data/clean/       generated Parquet tables
 notebooks/        exploratory and presentation notebooks
 codex_docs/       implementation notes and project briefs
+reports/          generated report and presentation packages
 ```
 
 ## Setup
@@ -88,6 +89,7 @@ make setup
 make doctor
 make collect START=YYYY-MM-DD END=YYYY-MM-DD
 make reproduce
+make export-report
 make test
 ```
 
@@ -175,6 +177,7 @@ python -m src.analysis.event_study
 python -m src.analysis.lead_lag
 python -m src.analysis.platform_gaps
 python -m src.analysis.debate_deep_dive
+python -m src.analysis.debate_report_package
 jupyter lab notebooks/
 ```
 
@@ -204,6 +207,14 @@ The platform-gap command uses the same alignment and writes
 
 The debate deep-dive command renders
 `notebooks/figures/may_6_debate_deep_dive.png` from clean analysis artifacts.
+
+The debate report package command writes the browser-ready deck, Markdown
+deck, speaker notes, one-page brief, manifest, and local figure asset under
+`reports/may_6_debate_2026-05-13/`. It can be run directly or with:
+
+```bash
+make export-report
+```
 
 The notebooks should remain presentation layers over code in `src/analysis/`.
 
