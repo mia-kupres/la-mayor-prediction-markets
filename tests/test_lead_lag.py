@@ -74,6 +74,29 @@ def test_build_lagged_returns_does_not_leak_between_candidates() -> None:
     assert pd.isna(caruso.loc[0, "kalshi_return_lag_1"])
 
 
+def test_default_alignment_preserves_returns_for_ten_minute_price_history() -> None:
+    base = pd.Timestamp("2026-05-04T18:00:00Z")
+    prices = pd.DataFrame(
+        [
+            _price_row(base, platform="kalshi", midpoint=0.50),
+            _price_row(base + pd.Timedelta(minutes=10), platform="kalshi", midpoint=0.52),
+            _price_row(base, platform="polymarket", midpoint=0.49),
+            _price_row(
+                base + pd.Timedelta(minutes=10),
+                platform="polymarket",
+                midpoint=0.51,
+            ),
+        ]
+    )
+
+    aligned = align_platform_prices(prices)
+    lagged = build_lagged_returns(aligned, max_lag_minutes=1)
+    minute_10 = lagged[lagged["timestamp_utc"] == base + pd.Timedelta(minutes=10)]
+
+    assert minute_10.iloc[0]["kalshi_return"] == pytest.approx(0.02)
+    assert minute_10.iloc[0]["polymarket_return"] == pytest.approx(0.02)
+
+
 def test_compute_cross_correlations_detects_kalshi_lead() -> None:
     aligned = _kalshi_leads_fixture()
 

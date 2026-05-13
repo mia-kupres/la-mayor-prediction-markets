@@ -186,9 +186,12 @@ with price offsets, pre/post volume and spread summaries, price changes, and
 post-event drift.
 
 The lead-lag command aligns Kalshi and Polymarket prices by candidate and
-minute, forward-fills within a bounded tolerance, computes cross-platform gaps,
-cross-correlations, and directional lagged regressions, then prints a candidate
-summary identifying Kalshi leads, Polymarket leads, or inconclusive evidence.
+minute, forward-fills within the configured lag horizon, computes
+cross-platform gaps, cross-correlations, and directional lagged regressions,
+then prints a candidate summary identifying Kalshi leads, Polymarket leads, or
+inconclusive evidence. The default forward-fill window is 15 minutes so
+multi-day Polymarket price history sampled about every 10 minutes can still
+produce returns when a new observation arrives.
 
 The notebooks should remain presentation layers over code in `src/analysis/`.
 

@@ -22,8 +22,8 @@ KALSHI = "kalshi"
 POLYMARKET = "polymarket"
 PLATFORMS = (KALSHI, POLYMARKET)
 
-DEFAULT_FORWARD_FILL_TOLERANCE = pd.Timedelta(minutes=5)
 DEFAULT_MAX_LAG_MINUTES = 15
+DEFAULT_FORWARD_FILL_TOLERANCE = pd.Timedelta(minutes=DEFAULT_MAX_LAG_MINUTES)
 DEFAULT_MIN_OBSERVATIONS = 20
 
 
@@ -62,7 +62,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--forward-fill-minutes",
         type=float,
         default=DEFAULT_FORWARD_FILL_TOLERANCE / pd.Timedelta(minutes=1),
-        help="Maximum age for carrying a platform price forward.",
+        help=(
+            "Maximum age for carrying a platform price forward. The default "
+            "matches the maximum lag window so coarser sampled price history "
+            "can still produce returns when a new observation arrives."
+        ),
     )
     parser.add_argument(
         "--max-lag-minutes",
