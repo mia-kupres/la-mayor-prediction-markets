@@ -1,0 +1,187 @@
+# LA Mayoral Prediction Markets Runbook
+
+This runbook documents the operational workflow for moving from reviewed market
+configuration to raw archives, reproducible clean outputs, and validated
+notebooks.
+
+## Prerequisites
+
+Create the local Python environment and install dependencies:
+
+```bash
+make setup
+```
+
+Create local environment settings if API credentials or endpoint overrides are
+needed:
+
+```bash
+cp .env.example .env
+```
+
+Do not commit `.env`.
+
+## Market Config Review
+
+Market discovery writes candidate records to `config/markets.yaml` with
+`reviewed: false`. Before production collection, review each configured market:
+
+- Candidate name is canonical and presentation-ready.
+- Token ID, market ID, condition ID, ticker, and event identifiers match the
+  intended market.
+- Placeholder candidates or ambiguous candidates are either renamed, removed, or
+  intentionally retained.
+- Closed or inactive markets are included only when they are useful for the
+  research question.
+- Reviewed records are marked with `reviewed: true`.
+
+Preview discovery without modifying config:
+
+```bash
+make discover-preview
+```
+
+Write discovered identifiers for review:
+
+```bash
+make discover-write
+```
+
+Inspect the current project state:
+
+```bash
+make doctor
+```
+
+## Collection Window
+
+Choose a bounded UTC date range that matches the analysis period. Date-only
+values are interpreted as full UTC days by the collector modules.
+
+Examples:
+
+```bash
+make collect START=2026-05-01 END=2026-05-07
+python -m src.pipeline collect --start 2026-05-01 --end 2026-05-07
+```
+
+Raw API wrapper records are appended under:
+
+```text
+data/raw/kalshi/
+data/raw/polymarket/
+```
+
+Do not manually edit files under `data/raw/`.
+
+## Reproduce Outputs
+
+After raw archives exist, regenerate clean tables, analysis outputs, and tests:
+
+```bash
+make reproduce
+```
+
+Equivalent direct command:
+
+```bash
+python -m src.pipeline reproduce
+```
+
+This runs:
+
+```text
+src.transform.normalize_kalshi or normalize_polymarket for configured platforms
+src.transform.normalize_events
+src.analysis.event_study
+src.analysis.lead_lag
+pytest
+```
+
+If raw archives are missing, the command should fail early with the missing
+platform path and a collection command to run.
+
+## Expected Outputs
+
+Clean, reproducible outputs are written under `data/clean/`:
+
+```text
+markets.parquet
+contracts.parquet
+price_snapshots.parquet
+trades.parquet
+events.parquet
+event_windows.parquet
+```
+
+Charts exported from notebooks are written under:
+
+```text
+notebooks/figures/
+```
+
+Clean Parquet files may be regenerated at any time from raw archives and config.
+
+## Notebook Validation
+
+Open the notebooks in VS Code and select the repository `.venv` interpreter as
+the notebook kernel. The notebooks are configured with a `Python (.venv)`
+kernelspec.
+
+Run all cells top to bottom:
+
+```text
+notebooks/01_market_discovery.ipynb
+notebooks/02_debate_event_study.ipynb
+notebooks/03_kalshi_vs_polymarket.ipynb
+```
+
+Expected notebook behavior:
+
+- Market discovery notebook shows market coverage, candidate price histories,
+  missingness, liquidity, spreads, and cross-platform gaps.
+- Debate event-study notebook focuses on debate windows and summarizes immediate
+  reactions and post-event drift.
+- Kalshi vs Polymarket notebook aligns platform prices, plots gaps, runs
+  lead-lag analysis, and summarizes platform leadership by candidate.
+
+## Troubleshooting
+
+`make doctor` reports missing raw archives:
+
+Run collection for an explicit date range or place archived raw files under
+`data/raw/<platform>/`.
+
+`make reproduce` reports missing config:
+
+Run market discovery, review `config/markets.yaml`, and mark accepted entries
+with `reviewed: true`.
+
+Clean tables are empty:
+
+Check whether raw archives exist, whether configured token IDs or tickers match
+the raw payloads, and whether the selected date range actually contains price or
+trade observations.
+
+Lead-lag analysis is inconclusive:
+
+This is expected when platform overlap is sparse, prices are flat, or the
+minimum observation threshold is not met. Inspect `price_snapshots.parquet` and
+the notebook coverage tables before changing thresholds.
+
+Notebook import errors:
+
+Confirm VS Code is using the repository `.venv` kernel and that dependencies
+were installed with `make setup`.
+
+## Data Provenance
+
+Raw data is append-only and should preserve API responses as received, wrapped
+with request and collection metadata.
+
+Clean data is derived and reproducible. When schemas or normalization logic
+change, regenerate clean outputs through code rather than editing Parquet files
+manually.
+
+Every clean market, contract, price, and trade row should retain enough source
+metadata to trace back to the raw archive and endpoint that produced it.

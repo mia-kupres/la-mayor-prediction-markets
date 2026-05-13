@@ -91,6 +91,9 @@ make reproduce
 make test
 ```
 
+See `RUNBOOK.md` for the operational checklist before running production
+collection.
+
 ## Data Collection
 
 Discover market identifiers first. By default this previews YAML on stdout and
