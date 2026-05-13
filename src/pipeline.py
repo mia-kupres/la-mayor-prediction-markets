@@ -371,6 +371,21 @@ def analysis_commands(paths: PipelinePaths) -> list[Command]:
             "--timeseries-output-path",
             str(paths.clean_dir / "platform_gap_timeseries.parquet"),
         ],
+        [
+            sys.executable,
+            "-m",
+            "src.analysis.debate_deep_dive",
+            "--price-path",
+            str(paths.clean_dir / "price_snapshots.parquet"),
+            "--events-path",
+            str(paths.clean_dir / "events.parquet"),
+            "--event-windows-path",
+            str(paths.clean_dir / "event_windows.parquet"),
+            "--lead-lag-summary-path",
+            str(paths.clean_dir / "lead_lag_summary.parquet"),
+            "--output-path",
+            "notebooks/figures/may_6_debate_deep_dive.png",
+        ],
     ]
 
 

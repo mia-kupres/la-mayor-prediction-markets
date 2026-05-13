@@ -128,6 +128,8 @@ src.transform.normalize_kalshi or normalize_polymarket for configured platforms
 src.transform.normalize_events
 src.analysis.event_study
 src.analysis.lead_lag
+src.analysis.platform_gaps
+src.analysis.debate_deep_dive
 pytest
 ```
 
@@ -145,6 +147,11 @@ price_snapshots.parquet
 trades.parquet
 events.parquet
 event_windows.parquet
+lead_lag_summary.parquet
+lead_lag_correlations.parquet
+lead_lag_regressions.parquet
+platform_gap_summary.parquet
+platform_gap_timeseries.parquet
 ```
 
 Charts exported from notebooks are written under:
@@ -152,6 +159,9 @@ Charts exported from notebooks are written under:
 ```text
 notebooks/figures/
 ```
+
+The May 6 debate narrative chart is regenerated at
+`notebooks/figures/may_6_debate_deep_dive.png`.
 
 Clean Parquet files may be regenerated at any time from raw archives and config.
 

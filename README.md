@@ -173,6 +173,8 @@ After clean data exists, run reusable analysis modules and notebooks:
 python -m src.pipeline analyze
 python -m src.analysis.event_study
 python -m src.analysis.lead_lag
+python -m src.analysis.platform_gaps
+python -m src.analysis.debate_deep_dive
 jupyter lab notebooks/
 ```
 
@@ -199,6 +201,9 @@ produce returns when a new observation arrives. `make analyze` and
 The platform-gap command uses the same alignment and writes
 `platform_gap_summary.parquet` and `platform_gap_timeseries.parquet` under
 `data/clean/`. Gaps are defined as Kalshi minus Polymarket.
+
+The debate deep-dive command renders
+`notebooks/figures/may_6_debate_deep_dive.png` from clean analysis artifacts.
 
 The notebooks should remain presentation layers over code in `src/analysis/`.
 
