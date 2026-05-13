@@ -1,1 +1,74 @@
-events: []
+events:
+- event_id: harris_endorsement_bass_2026_05_04
+  event_type: endorsement
+  event_name: Kamala Harris endorses Karen Bass
+  event_time_local: '2026-05-04T07:00:00'
+  timezone: America/Los_Angeles
+  description: Former Vice President Kamala Harris endorsed Los Angeles Mayor Karen
+    Bass for reelection.
+  source_url: https://www.latimes.com/california/story/2026-05-04/former-vice-president-kamala-harris-endorses-la-mayor-karen-bass-reelection
+  affected_candidates:
+  - Karen Bass
+  importance_score: 3
+  notes: Uses the Los Angeles Times publication timestamp as the event timestamp.
+- event_id: soha_bass_raman_debate_2026_05_05
+  event_type: debate
+  event_name: Sherman Oaks Homeowners Association Bass-Raman debate
+  event_time_local: '2026-05-05T19:00:00'
+  timezone: America/Los_Angeles
+  description: Sherman Oaks Homeowners Association hosted a focused mayoral debate
+    between Mayor Karen Bass and Councilmember Nithya Raman.
+  source_url: https://www.shermanoakshomeownersassociation.com/what-we-do/soha-meetings
+  affected_candidates:
+  - Karen Bass
+  - Nithya Raman
+  importance_score: 4
+  notes: Official event listing gives the debate start time as 7:00 PM.
+- event_id: pratt_ai_ad_reported_2026_05_06
+  event_type: campaign_media
+  event_name: Guardian reports Spencer Pratt viral AI ad repost
+  event_time_local: '2026-05-06T18:55:00'
+  timezone: America/Los_Angeles
+  description: The Guardian reported that Spencer Pratt reposted a viral AI-generated
+    campaign ad attacking Los Angeles political leadership before the mayoral debate.
+  source_url: https://www.theguardian.com/us-news/2026/may/06/spencer-pratt-los-angeles-campaign-video
+  affected_candidates:
+  - Spencer Pratt
+  - Karen Bass
+  - Nithya Raman
+  importance_score: 4
+  notes: Event time uses the Guardian publication timestamp converted from 21:55
+    EDT to 18:55 PDT; the article reports the X repost occurred Tuesday, May 5.
+- event_id: nbc4_telemundo_debate_2026_05_06
+  event_type: debate
+  event_name: NBC4 and Telemundo 52 Los Angeles mayoral debate
+  event_time_local: '2026-05-06T17:00:00'
+  timezone: America/Los_Angeles
+  description: NBC4 and Telemundo 52 hosted a one-hour Los Angeles mayoral debate
+    at the Skirball Cultural Center.
+  source_url: https://www.nbclosangeles.com/news/local/candidates-invited-for-nbc4-and-telemundo-52-california-gubernatorial-and-los-angeles-mayoral-debates-announced/3884578/
+  affected_candidates:
+  - Karen Bass
+  - Spencer Pratt
+  - Nithya Raman
+  importance_score: 5
+  notes: NBC4/Telemundo listed Bass, Pratt, and Raman as the qualifying Los Angeles
+    mayoral debate participants and scheduled the mayoral debate for 5 PM PT.
+- event_id: bass_declines_lwv_pbi_debate_2026_05_10
+  event_type: debate_withdrawal
+  event_name: Karen Bass campaign says she will skip planned League of Women Voters
+    and Pat Brown Institute debate
+  event_time_local: '2026-05-10T12:00:00'
+  timezone: America/Los_Angeles
+  description: Los Angeles Magazine reported that the Bass campaign announced Mayor
+    Bass would skip a planned Wednesday debate hosted by the League of Women Voters
+    and the Pat Brown Institute.
+  source_url: https://lamag.com/news-and-politics/karen-bass-re-election-campaign-makes-stunning-announcement/
+  affected_candidates:
+  - Karen Bass
+  - Nithya Raman
+  - Adam Miller
+  - Rae Huang
+  importance_score: 3
+  notes: Source reports a Sunday campaign announcement; exact announcement time was
+    not available, so noon local time is used as an approximate timestamp.

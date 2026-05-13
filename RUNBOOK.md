@@ -149,6 +149,19 @@ notebooks/figures/
 
 Clean Parquet files may be regenerated at any time from raw archives and config.
 
+## Data Artifact Policy
+
+This research repo keeps the first-run data artifacts versioned so results can
+be inspected and reproduced without repeating API calls.
+
+- Keep public raw archives for reviewed collection windows under `data/raw/`.
+- Keep clean Parquet snapshots under `data/clean/` when they are small enough
+  for review; regenerate them with `make reproduce` after code or config
+  changes.
+- Keep notebook figures under `notebooks/figures/` when they support the
+  current analysis checkpoint.
+- Never commit secrets, private exports, or manually edited raw data.
+
 ## Notebook Validation
 
 Open the notebooks in VS Code and select the repository `.venv` interpreter as
