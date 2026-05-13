@@ -78,6 +78,12 @@ def build_parser() -> argparse.ArgumentParser:
         default="configured",
     )
     collect.add_argument(
+        "--kalshi-period-interval",
+        type=int,
+        default=60,
+        help="Kalshi candlestick interval in minutes.",
+    )
+    collect.add_argument(
         "--polymarket-interval",
         default="1m",
         help="Polymarket CLOB price-history interval.",
@@ -257,6 +263,7 @@ def collect_commands(
     *,
     start: str,
     end: str,
+    kalshi_period_interval: int = 60,
     polymarket_interval: str = "1m",
     polymarket_fidelity: int = 10,
 ) -> list[Command]:
@@ -275,6 +282,13 @@ def collect_commands(
             "--raw-dir",
             str(paths.raw_dir(platform)),
         ]
+        if platform == "kalshi":
+            command.extend(
+                [
+                    "--period-interval",
+                    str(kalshi_period_interval),
+                ]
+            )
         if platform == "polymarket":
             command.extend(
                 [
@@ -359,6 +373,7 @@ def run_collect(
     start: str,
     end: str,
     platform_selection: str,
+    kalshi_period_interval: int = 60,
     polymarket_interval: str = "1m",
     polymarket_fidelity: int = 10,
     runner: Runner | None = None,
@@ -371,6 +386,7 @@ def run_collect(
             platforms,
             start=start,
             end=end,
+            kalshi_period_interval=kalshi_period_interval,
             polymarket_interval=polymarket_interval,
             polymarket_fidelity=polymarket_fidelity,
         ),
@@ -453,6 +469,7 @@ def main(argv: list[str] | None = None) -> int:
                 start=args.start,
                 end=args.end,
                 platform_selection=args.platform,
+                kalshi_period_interval=args.kalshi_period_interval,
                 polymarket_interval=args.polymarket_interval,
                 polymarket_fidelity=args.polymarket_fidelity,
             )

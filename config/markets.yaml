@@ -21,8 +21,111 @@ candidates:
   aliases: []
 - name: Spencer Pratt
   aliases: []
+- name: Vincent Wali
+  aliases: []
 kalshi:
-  markets: []
+  event_ticker: KXMAYORLA-26
+  markets:
+  - candidate: Adam Miller
+    ticker: KXMAYORLA-26-AMIL
+    market_id: KXMAYORLA-26-AMIL
+    event_ticker: KXMAYORLA-26
+    market_title: Who will win Los Angeles Mayoral Election?
+    market_status: active
+    market_url: https://kalshi.com/markets/KXMAYORLA-26-AMIL
+    discovered_at_utc: '2026-05-13T08:30:37.507771Z'
+    discovery_query: Los Angeles Mayor
+    reviewed: true
+  - candidate: Asaad Alnajjar
+    ticker: KXMAYORLA-26-AALN
+    market_id: KXMAYORLA-26-AALN
+    event_ticker: KXMAYORLA-26
+    market_title: Who will win Los Angeles Mayoral Election?
+    market_status: active
+    market_url: https://kalshi.com/markets/KXMAYORLA-26-AALN
+    discovered_at_utc: '2026-05-13T08:30:37.507771Z'
+    discovery_query: Los Angeles Mayor
+    reviewed: true
+  - candidate: Austin Beutner
+    ticker: KXMAYORLA-26-ABEU
+    market_id: KXMAYORLA-26-ABEU
+    event_ticker: KXMAYORLA-26
+    market_title: Who will win Los Angeles Mayoral Election?
+    market_status: active
+    market_url: https://kalshi.com/markets/KXMAYORLA-26-ABEU
+    discovered_at_utc: '2026-05-13T08:30:37.507771Z'
+    discovery_query: Los Angeles Mayor
+    reviewed: true
+  - candidate: Gina Viola
+    ticker: KXMAYORLA-26-GVIO
+    market_id: KXMAYORLA-26-GVIO
+    event_ticker: KXMAYORLA-26
+    market_title: Who will win Los Angeles Mayoral Election?
+    market_status: active
+    market_url: https://kalshi.com/markets/KXMAYORLA-26-GVIO
+    discovered_at_utc: '2026-05-13T08:30:37.507771Z'
+    discovery_query: Los Angeles Mayor
+    reviewed: true
+  - candidate: Karen Bass
+    ticker: KXMAYORLA-26-KBAS
+    market_id: KXMAYORLA-26-KBAS
+    event_ticker: KXMAYORLA-26
+    market_title: Who will win Los Angeles Mayoral Election?
+    market_status: active
+    market_url: https://kalshi.com/markets/KXMAYORLA-26-KBAS
+    discovered_at_utc: '2026-05-13T08:30:37.507771Z'
+    discovery_query: Los Angeles Mayor
+    reviewed: true
+  - candidate: Nithya Raman
+    ticker: KXMAYORLA-26-NRAM
+    market_id: KXMAYORLA-26-NRAM
+    event_ticker: KXMAYORLA-26
+    market_title: Who will win Los Angeles Mayoral Election?
+    market_status: active
+    market_url: https://kalshi.com/markets/KXMAYORLA-26-NRAM
+    discovered_at_utc: '2026-05-13T08:30:37.507771Z'
+    discovery_query: Los Angeles Mayor
+    reviewed: true
+  - candidate: Rae Huang
+    ticker: KXMAYORLA-26-RHUA
+    market_id: KXMAYORLA-26-RHUA
+    event_ticker: KXMAYORLA-26
+    market_title: Who will win Los Angeles Mayoral Election?
+    market_status: active
+    market_url: https://kalshi.com/markets/KXMAYORLA-26-RHUA
+    discovered_at_utc: '2026-05-13T08:30:37.507771Z'
+    discovery_query: Los Angeles Mayor
+    reviewed: true
+  - candidate: Rick Caruso
+    ticker: KXMAYORLA-26-RCAR
+    market_id: KXMAYORLA-26-RCAR
+    event_ticker: KXMAYORLA-26
+    market_title: Who will win Los Angeles Mayoral Election?
+    market_status: active
+    market_url: https://kalshi.com/markets/KXMAYORLA-26-RCAR
+    discovered_at_utc: '2026-05-13T08:30:37.507771Z'
+    discovery_query: Los Angeles Mayor
+    reviewed: true
+  - candidate: Spencer Pratt
+    ticker: KXMAYORLA-26-SPRA
+    market_id: KXMAYORLA-26-SPRA
+    event_ticker: KXMAYORLA-26
+    market_title: Who will win Los Angeles Mayoral Election?
+    market_status: active
+    market_url: https://kalshi.com/markets/KXMAYORLA-26-SPRA
+    discovered_at_utc: '2026-05-13T08:30:37.507771Z'
+    discovery_query: Los Angeles Mayor
+    reviewed: true
+  - candidate: Vincent Wali
+    ticker: KXMAYORLA-26-VWAL
+    market_id: KXMAYORLA-26-VWAL
+    event_ticker: KXMAYORLA-26
+    market_title: Who will win Los Angeles Mayoral Election?
+    market_status: active
+    market_url: https://kalshi.com/markets/KXMAYORLA-26-VWAL
+    discovered_at_utc: '2026-05-13T08:30:37.507771Z'
+    discovery_query: Los Angeles Mayor
+    reviewed: true
 polymarket:
   event_slug: los-angeles-mayoral-election-117
   markets:

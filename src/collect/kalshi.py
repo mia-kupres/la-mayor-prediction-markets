@@ -23,6 +23,7 @@ from src.common.time import format_utc, to_utc, utc_now
 
 DEFAULT_RAW_DIR = Path("data/raw/kalshi")
 DEFAULT_PAGE_LIMIT = 1000
+DEFAULT_PERIOD_INTERVAL = 60
 LOGGER = get_logger(__name__)
 
 
@@ -42,7 +43,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--end", required=True, help="End date or UTC timestamp.")
     parser.add_argument("--config-path", default=str(DEFAULT_CONFIG_PATH))
     parser.add_argument("--raw-dir", default=str(DEFAULT_RAW_DIR))
-    parser.add_argument("--period-interval", type=int, default=1)
+    parser.add_argument("--period-interval", type=int, default=DEFAULT_PERIOD_INTERVAL)
     parser.add_argument("--page-limit", type=int, default=DEFAULT_PAGE_LIMIT)
     parser.add_argument("--orderbook-depth", type=int, default=100)
     parser.add_argument("--max-trade-pages", type=int, default=25)
@@ -61,7 +62,7 @@ def collect_kalshi_data(
     end: datetime,
     raw_dir: Path = DEFAULT_RAW_DIR,
     client: httpx.Client | None = None,
-    period_interval: int = 1,
+    period_interval: int = DEFAULT_PERIOD_INTERVAL,
     page_limit: int = DEFAULT_PAGE_LIMIT,
     orderbook_depth: int = 100,
     max_trade_pages: int = 25,

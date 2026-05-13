@@ -3,6 +3,7 @@ PYTHON_VERSION ?= python3.13
 START ?=
 END ?=
 QUERY ?= los angeles mayor
+KALSHI_PERIOD_INTERVAL ?= 60
 POLYMARKET_INTERVAL ?= 1m
 POLYMARKET_FIDELITY ?= 10
 
@@ -40,7 +41,7 @@ collect:
 		echo "Usage: make collect START=YYYY-MM-DD END=YYYY-MM-DD"; \
 		exit 2; \
 	fi
-	$(PYTHON) -m src.pipeline collect --start "$(START)" --end "$(END)" --polymarket-interval "$(POLYMARKET_INTERVAL)" --polymarket-fidelity "$(POLYMARKET_FIDELITY)"
+	$(PYTHON) -m src.pipeline collect --start "$(START)" --end "$(END)" --kalshi-period-interval "$(KALSHI_PERIOD_INTERVAL)" --polymarket-interval "$(POLYMARKET_INTERVAL)" --polymarket-fidelity "$(POLYMARKET_FIDELITY)"
 
 normalize:
 	$(PYTHON) -m src.pipeline normalize

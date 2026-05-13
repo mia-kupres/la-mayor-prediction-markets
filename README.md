@@ -142,6 +142,11 @@ rejects denser requests. If the public Data API reports its historical trade
 offset cap after earlier pages were archived, the collector logs a warning and
 keeps the valid trade pages.
 
+Kalshi collection defaults to 60-minute candlesticks for multi-day windows to
+stay under the public API candlestick cap. Override with
+`KALSHI_PERIOD_INTERVAL=...` only after confirming the selected market count and
+date range fit within the API limit.
+
 ## Data Transformation
 
 Normalize raw archives into shared clean Parquet schemas:

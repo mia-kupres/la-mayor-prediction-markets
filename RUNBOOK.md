@@ -87,6 +87,11 @@ The Makefile defaults Polymarket price-history collection to `interval=1m` and
 `POLYMARKET_FIDELITY=...` only after confirming the CLOB API accepts the chosen
 range and density.
 
+The Makefile defaults Kalshi candlestick collection to
+`KALSHI_PERIOD_INTERVAL=60` for multi-day windows. The public API caps the total
+candlestick count per request, so denser intervals can fail when several
+markets are collected together.
+
 The public Polymarket Data API can cap historical trade pagination. If it
 returns the offset-cap error after prior pages were archived, the collector logs
 a warning, stops trade pagination, and still archives market metadata, price

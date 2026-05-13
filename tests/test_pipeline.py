@@ -75,6 +75,32 @@ def test_collect_uses_configured_platforms(tmp_path: Path) -> None:
     assert commands[0][commands[0].index("--fidelity") + 1] == "10"
 
 
+def test_collect_passes_kalshi_period_interval(tmp_path: Path) -> None:
+    paths = _paths_with_config(
+        tmp_path,
+        """
+kalshi:
+  markets:
+    - candidate: Karen Bass
+      ticker: KXMAYORLA-26-KBAS
+      reviewed: true
+""",
+    )
+    commands: list[list[str]] = []
+
+    run_collect(
+        paths,
+        start="2026-05-01",
+        end="2026-05-02",
+        platform_selection="configured",
+        runner=lambda command: commands.append(command) or 0,
+    )
+
+    assert len(commands) == 1
+    assert commands[0][commands[0].index("-m") + 1] == "src.collect.kalshi"
+    assert commands[0][commands[0].index("--period-interval") + 1] == "60"
+
+
 def test_inspect_project_reports_unreviewed_and_raw_status(tmp_path: Path) -> None:
     paths = _paths_with_config(tmp_path)
     raw_dir = paths.raw_dir("polymarket")
@@ -89,11 +115,12 @@ def test_inspect_project_reports_unreviewed_and_raw_status(tmp_path: Path) -> No
     assert report.raw_archives == {"kalshi": False, "polymarket": True}
 
 
-def _paths_with_config(tmp_path: Path) -> PipelinePaths:
+def _paths_with_config(tmp_path: Path, config_text: str | None = None) -> PipelinePaths:
     config_path = tmp_path / "config" / "markets.yaml"
     config_path.parent.mkdir(parents=True)
     config_path.write_text(
-        """
+        config_text
+        or """
 polymarket:
   markets:
     - candidate: Karen Bass
