@@ -153,6 +153,39 @@ LEAD_LAG_REGRESSIONS_SCHEMA = pa.schema(
     ]
 )
 
+PLATFORM_GAP_SUMMARY_SCHEMA = pa.schema(
+    [
+        pa.field("candidate", pa.string()),
+        pa.field("observations", pa.int64()),
+        pa.field("first_timestamp_utc", TIMESTAMP_UTC),
+        pa.field("last_timestamp_utc", TIMESTAMP_UTC),
+        pa.field("mean_gap", pa.float64()),
+        pa.field("median_gap", pa.float64()),
+        pa.field("mean_abs_gap", pa.float64()),
+        pa.field("max_abs_gap", pa.float64()),
+        pa.field("std_gap", pa.float64()),
+        pa.field("latest_gap", pa.float64()),
+        pa.field("latest_timestamp_utc", TIMESTAMP_UTC),
+        pa.field("kalshi_higher_share", pa.float64()),
+        pa.field("polymarket_higher_share", pa.float64()),
+    ]
+)
+
+PLATFORM_GAP_TIMESERIES_SCHEMA = pa.schema(
+    [
+        pa.field("candidate", pa.string()),
+        pa.field("timestamp_utc", TIMESTAMP_UTC),
+        pa.field("kalshi_price", pa.float64()),
+        pa.field("polymarket_price", pa.float64()),
+        pa.field("price_gap", pa.float64()),
+        pa.field("abs_price_gap", pa.float64()),
+        pa.field("kalshi_observed_at", TIMESTAMP_UTC),
+        pa.field("polymarket_observed_at", TIMESTAMP_UTC),
+        pa.field("kalshi_age_seconds", pa.float64()),
+        pa.field("polymarket_age_seconds", pa.float64()),
+    ]
+)
+
 CLEAN_TABLE_SCHEMAS: dict[str, pa.Schema] = {
     "markets": MARKETS_SCHEMA,
     "contracts": CONTRACTS_SCHEMA,
@@ -163,6 +196,8 @@ CLEAN_TABLE_SCHEMAS: dict[str, pa.Schema] = {
     "lead_lag_summary": LEAD_LAG_SUMMARY_SCHEMA,
     "lead_lag_correlations": LEAD_LAG_CORRELATIONS_SCHEMA,
     "lead_lag_regressions": LEAD_LAG_REGRESSIONS_SCHEMA,
+    "platform_gap_summary": PLATFORM_GAP_SUMMARY_SCHEMA,
+    "platform_gap_timeseries": PLATFORM_GAP_TIMESERIES_SCHEMA,
 }
 
 

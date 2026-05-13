@@ -220,6 +220,10 @@ notebook coverage tables before changing thresholds. The persisted outputs are
 `lead_lag_summary.parquet`, `lead_lag_correlations.parquet`, and
 `lead_lag_regressions.parquet` under `data/clean/`.
 
+Platform-gap outputs are `platform_gap_summary.parquet` and
+`platform_gap_timeseries.parquet` under `data/clean/`. Gaps are defined as
+Kalshi minus Polymarket after the same candidate-minute alignment.
+
 Notebook import errors:
 
 Confirm VS Code is using the repository `.venv` kernel and that dependencies

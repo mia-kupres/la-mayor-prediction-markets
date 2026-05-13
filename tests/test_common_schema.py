@@ -22,6 +22,11 @@ def test_get_columns_for_lead_lag_outputs() -> None:
     assert "p_value" in get_columns("lead_lag_regressions")
 
 
+def test_get_columns_for_platform_gap_outputs() -> None:
+    assert "mean_abs_gap" in get_columns("platform_gap_summary")
+    assert "abs_price_gap" in get_columns("platform_gap_timeseries")
+
+
 def test_validate_columns_reports_missing_columns() -> None:
     with pytest.raises(ValueError, match="missing required columns"):
         validate_columns("markets", ["platform"])

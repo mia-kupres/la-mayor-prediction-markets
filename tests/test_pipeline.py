@@ -51,6 +51,7 @@ def test_reproduce_builds_ordered_commands_from_archived_raw(tmp_path: Path) -> 
         "src.transform.normalize_events",
         "src.analysis.event_study",
         "src.analysis.lead_lag",
+        "src.analysis.platform_gaps",
         "pytest",
     ]
     lead_lag_command = commands[3]
@@ -63,6 +64,13 @@ def test_reproduce_builds_ordered_commands_from_archived_raw(tmp_path: Path) -> 
     assert lead_lag_command[
         lead_lag_command.index("--regressions-output-path") + 1
     ] == str(paths.clean_dir / "lead_lag_regressions.parquet")
+    platform_gap_command = commands[4]
+    assert platform_gap_command[
+        platform_gap_command.index("--summary-output-path") + 1
+    ] == str(paths.clean_dir / "platform_gap_summary.parquet")
+    assert platform_gap_command[
+        platform_gap_command.index("--timeseries-output-path") + 1
+    ] == str(paths.clean_dir / "platform_gap_timeseries.parquet")
 
 
 def test_collect_uses_configured_platforms(tmp_path: Path) -> None:

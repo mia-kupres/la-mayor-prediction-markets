@@ -196,6 +196,10 @@ produce returns when a new observation arrives. `make analyze` and
 `lead_lag_correlations.parquet`, and `lead_lag_regressions.parquet` under
 `data/clean/`.
 
+The platform-gap command uses the same alignment and writes
+`platform_gap_summary.parquet` and `platform_gap_timeseries.parquet` under
+`data/clean/`. Gaps are defined as Kalshi minus Polymarket.
+
 The notebooks should remain presentation layers over code in `src/analysis/`.
 
 ## Testing

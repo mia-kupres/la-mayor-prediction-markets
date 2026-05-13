@@ -211,6 +211,8 @@ def inspect_project(paths: PipelinePaths) -> DoctorReport:
             "lead_lag_summary",
             "lead_lag_correlations",
             "lead_lag_regressions",
+            "platform_gap_summary",
+            "platform_gap_timeseries",
         )
     }
     return DoctorReport(
@@ -357,6 +359,17 @@ def analysis_commands(paths: PipelinePaths) -> list[Command]:
             str(paths.clean_dir / "lead_lag_correlations.parquet"),
             "--regressions-output-path",
             str(paths.clean_dir / "lead_lag_regressions.parquet"),
+        ],
+        [
+            sys.executable,
+            "-m",
+            "src.analysis.platform_gaps",
+            "--price-path",
+            str(paths.clean_dir / "price_snapshots.parquet"),
+            "--summary-output-path",
+            str(paths.clean_dir / "platform_gap_summary.parquet"),
+            "--timeseries-output-path",
+            str(paths.clean_dir / "platform_gap_timeseries.parquet"),
         ],
     ]
 
