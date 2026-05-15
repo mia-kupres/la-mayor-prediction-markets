@@ -232,3 +232,4 @@ AGENTS.md
 *.duckdb.wal
 *.db
 *.db.wal
+codex_docs
